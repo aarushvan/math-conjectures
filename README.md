@@ -46,10 +46,33 @@ Numbers (`1.` to `9.` and `10.` to `12.`) are sequential catalogue indices match
 
 ## Verification
 
-Requires Lean `leanprover/lean4:v4.36.0` (managed automatically by `elan` via `lean-toolchain`; zero Mathlib downloads), Python 3.9+ (standard library only), and `clang` / `clang++`:
+```mermaid
+flowchart LR
+    Src["Conjecture Source (arXiv / OEIS / MathOverflow)"] --> Track["Track Directory (01-12)"]
+    Track --> Lean["Lean 4 v4.36.0 Core (0 sorry, 0 custom axioms)"]
+    Track --> Exact["Exact Verifiers (Python / C / C++20)"]
+    Lean --> CI["verify_all.sh + GitHub Actions CI"]
+    Exact --> CI
+```
+
+Requires Lean `leanprover/lean4:v4.36.0` (managed automatically by `elan` via `lean-toolchain`; zero Mathlib downloads), Python 3.9+ (standard library only), and `clang` / `clang++`.
+
+Run the full verification suite:
 
 ```bash
 bash verify_all.sh
+```
+
+Or verify a single track directly without running the whole suite:
+
+```bash
+# Track 01: Lean 4 disproof (all n >= 4) + exhaustive Python check
+lean 01-dihedral-shuffle-squares/DihedralShuffleDisproof.lean && \
+  python3 01-dihedral-shuffle-squares/verify_dihedral.py
+
+# Track 09: Binary shuffle anti-squares (all n >= 12, 568 Farkas duals)
+lean 09-shuffle-antisquares/ShuffleAntiSquares.lean && \
+  python3 09-shuffle-antisquares/verify_antisquares.py
 ```
 
 See [the verification guide](docs/verification.md) for per-track commands and [the Lean status ledger](docs/lean-status.md) for every formal theorem signature and axiom check.
