@@ -5,6 +5,7 @@ Complete proof of Gus Wiseman's 2025 Dirichlet / Möbius transform conjecture co
 Explicit mutually inverse multiplicity-scaling bijections $\Phi, \Psi$ pair partitions of $n$ admitting common-sum $s$ constant blocks ($L(\lambda) \mid s \mid G(\lambda)$) with divisors $d \mid n$ and partitions $\lambda' \vdash d$ having $L(\lambda') \mid G(\lambda')$, proving $\sum_{d \mid n} a(d) = \sum_{s \mid n} \binom{n/s + \tau(s) - 1}{n/s}$.
 
 - [Complete proof](PROOF.md)
-- [Python verifier](verify_a383093.py) ($n \le 24$, live OEIS A383093 / A323774 match) ⬜
+- [Lean 4 formalization](WisemanA383093.lean) (`leanprover/lean4:v4.36.0`, zero `sorry`, `Init` only) ✅
+- [Python verifier](verify_a383093.py) ($n \le 24$, live OEIS A383093 / A323774 match)
 
-Run `python3 verify_a383093.py`.
+Run `lean WisemanA383093.lean && python3 verify_a383093.py`.

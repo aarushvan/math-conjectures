@@ -10,6 +10,8 @@ LEAN_FILES=(
   04-oeis-a384890/WisemanA384890.lean
   05-mo476077-johnston/JohnstonEsymmM345.lean
   06-berlow-stack-sorting/BerlowStackSorting.lean
+  07-oeis-a384350/WisemanA384350.lean
+  08-oeis-a383093/WisemanA383093.lean
   09-shuffle-antisquares/ShuffleAntiSquares.lean
 )
 
@@ -27,7 +29,7 @@ if grep -rn $'\xe2\x80\x94' --exclude-dir=.git --exclude="verify_a377090" --excl
 fi
 echo "Clean: zero em dashes across repository."
 
-echo "=== 3. Kernel-checking all 6 Lean 4 proofs (leanprover/lean4:v4.36.0) ==="
+echo "=== 3. Kernel-checking all 8 Lean 4 proofs (leanprover/lean4:v4.36.0) ==="
 for f in "${LEAN_FILES[@]}"; do
   echo "--- Compiling $f ---"
   if ! OUT="$(lean "$f" 2>&1)"; then
@@ -40,7 +42,7 @@ for f in "${LEAN_FILES[@]}"; do
     exit 1
   fi
 done
-echo "All 6 Lean 4 files kernel-checked cleanly."
+echo "All 8 Lean 4 files kernel-checked cleanly."
 
 echo "=== 4. Running Python verifiers across Tracks 01..12 ==="
 python3 01-dihedral-shuffle-squares/verify_dihedral.py
