@@ -34,7 +34,7 @@ Numbers (`1.` to `9.` and `10.` to `12.`) are sequential catalogue indices match
 | # | Problem | Source | Verified scope | Lean |
 | ---: | :--- | :--- | :--- | :---: |
 | **10.** | [Periodic points of `{132, 213}`-avoiding stack sorting](10-berlow-stack-sorting-132-213/) | [arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1 | First-return reduction, periods $1$ to $3$ excluded for all $n$, exhausted through $n = 12$; open for $n \ge 13$, period $\ge 4$ | ⬜ |
-| **11.** | [Stanley bivariate monomial positivity](11-mo475478-stanley-bivariate/) | [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conj. 5.2 | Dominance vanishing and principal slice proved for all $d \ge 0$; `15,859` classes verified through $d = 8$; interior open | ⬜ |
+| **11.** | [Stanley bivariate monomial positivity](11-mo475478-stanley-bivariate/) | [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conj. 5.2 | Dominance vanishing, principal slice, all width $\le 2$ $(2^r, 1^s)$, all hooks $(a, 1^k)$, and all $(3, 2^a, 1^b)$ proved for all $d \ge 0$; general width $\ge 3$ open | ⬜ |
 | **12.** | [Phan three-layer lattice C₄-free density](12-mo507835-phan-lattice/) | [MathOverflow #507835](https://mathoverflow.net/questions/507835) | Upper bound proved for $n = 2, 3, 4$ with exact $\mathbb{F}_2^2$-parity construction at $3/4$ for $n = 4$; open for $n \ge 5$ | ⬜ |
 
 ## Layout

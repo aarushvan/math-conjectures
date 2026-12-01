@@ -54,6 +54,9 @@ python3 08-oeis-a383093/verify_a383093.py
 python3 09-shuffle-antisquares/verify_antisquares.py
 python3 10-berlow-stack-sorting-132-213/verify_berlow_132_213.py --through-12
 python3 11-mo475478-stanley-bivariate/stanley_verify.py --degree 8
+python3 11-mo475478-stanley-bivariate/verify_two_column.py
+python3 11-mo475478-stanley-bivariate/verify_hooks.py
+python3 11-mo475478-stanley-bivariate/verify_single_three.py --degree 10
 python3 12-mo507835-phan-lattice/phan_periodic.py --dimensions 2 3 4 --periods 3 4 6 --steps 6000 --restarts 3
 
 echo "=== 5. Compiling and running C / C++ verifiers ==="
