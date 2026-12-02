@@ -1,11 +1,15 @@
 # 12. Phan Three-Layer Lattice C₄-Free Density
 
-Verified partial proof, exact optimal $n = 4$ construction, and periodic search for Veronica Phan's lattice edge-density conjecture ([MathOverflow #507835](https://mathoverflow.net/questions/507835), related to Erdos Problem #86).
+The stronger density bound in [MathOverflow #507835](https://mathoverflow.net/questions/507835) holds for dimensions two through four and fails in dimension five. The four-cycle counting bound is `3/4` in every dimension, and a parity pattern attains it in dimension four. In dimension five, a residue pattern attains limiting density `29/40` in Phan's finite boxes. The exact extremal density in dimension five remains between `29/40` and `11/15`.
 
-Four-cycle incidence counting proves asymptotic $C_4$-free density $\le 3/4$ for all $n \ge 2$, settling Phan's bound $\frac{1}{2} + \frac{1}{2\sqrt{n}}$ completely for $n = 2, 3, 4$, paired with an explicit $\mathbb{F}_2^2$-parity construction attaining density $3/4$ in $n = 4$. The conjecture remains open for $n \ge 5$, where a periodic CPU annealing verifier and a PyTorch GPU Colab notebook explore quotients targeting $\approx 0.723607$.
+- [Dimension-five counterexample and finite-box proof](N5_COUNTEREXAMPLE.md)
+- [Lean residue certificate, finite-block lemma, and exact inequalities](PhanFiniteBlocks.lean) 🟡
+- [Independent Python verification of the dimension-five pattern](verify_phan_n5.py)
+- [Counting proof, dimension-four construction, and periodic search results](NOTES.md)
+- [CPU periodic search](phan_periodic.py) and [exploratory GPU notebook](colab_phan_gpu.ipynb)
 
-- [Proof note and periodic tables](NOTES.md)
-- [CPU periodic verifier and construction](phan_periodic.py) ($n = 4$) ⬜
-- [PyTorch GPU Colab notebook](colab_phan_gpu.ipynb) ($n = 5$ search)
-
-Run `python3 phan_periodic.py --dimensions 2 3 4 --periods 3 4 6`.
+~~~sh
+lean PhanFiniteBlocks.lean
+python3 -B verify_phan_n5.py
+python3 -B phan_periodic.py --dimensions 2 3 4 --periods 3 4 6
+~~~

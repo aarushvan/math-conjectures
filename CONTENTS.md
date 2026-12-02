@@ -2,7 +2,7 @@
 
 [Home](README.md) · [Verification](docs/verification.md) · [Lean status](docs/lean-status.md) · [Statement audit](docs/STATEMENT_AUDIT.md)
 
-Numbers `01.` through `12.` index repository folders sequentially. Sections separate complete resolutions (`01.` to `09.`) from verified partial results and reductions (`10.` to `12.`).
+Numbers `01.` through `12.` index repository folders sequentially. Sections separate complete resolutions (`01.` to `09.`) from further results and reductions (`10.` to `12.`).
 
 ---
 
@@ -72,22 +72,25 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 
 ---
 
-## Partial results and reductions (`10` to `12`)
+## Further results and reductions (`10` to `12`)
 
 ### 10. Periodic points of `{132, 213}`-avoiding stack sorting ⬜
 - **Source:** K. Berlow ([arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1) / O. Zhang ([arXiv:2405.01854](https://arxiv.org/abs/2405.01854), Conj. 4.2); conjugate to $\{231, 312\}$.
 - **Verified scope:** Binary-weight descent forces every orbit to hit $1$-first and $n$-first permutations infinitely often ($f(n\rho) = W(\rho)n$), reducing cycles for all $n$ to the first-return map $R_n : S_{n-1} \to S_{n-1}$; periods $1, 2, 3$ are excluded for all $n \ge 1$, and exhaustive tracing verifies $\{\mathrm{id}_n, \mathrm{id}_n^r\}$ through $n = 12$ (`578,290` states at $n = 12$). Open for $n \ge 13$ and least period $\ge 4$.
 - **Package:** [`10-berlow-stack-sorting-132-213/`](10-berlow-stack-sorting-132-213/) (`PARTIAL_PROOF.md`, `verify_berlow_132_213.py`).
 
-### 11. Stanley bivariate monomial positivity ⬜
-- **Source:** Richard P. Stanley, [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conjecture 5.2.
-- **Verified scope:** Proved for all $d \ge 0$ that $c^\lambda_{\alpha,\beta} = 0$ unless $\alpha \preceq \lambda$ and $\beta \preceq \lambda$ in dominance order, and that $c^\lambda_{\lambda,\beta} = A_{\beta\lambda} \ge 0$ on the principal slice ($c^\lambda_{\lambda,\lambda} = 1$). Exact integer computation verifies all `15,859` ordered classes through $d = 8$ (`0` negatives, `10,535` zeros matching dominance, `5,324` positive). Interior positivity ($\alpha, \beta \prec \lambda$) stays open.
-- **Package:** [`11-mo475478-stanley-bivariate/`](11-mo475478-stanley-bivariate/) (`NOTES.md`, `stanley_verify.py`).
+### 11. Stanley bivariate monomial positivity 🟡
 
-### 12. Phan three-layer lattice $C_4$-free density ⬜
-- **Source:** Veronica Phan, *A conjecture related to Erdos Problem 86*, [MathOverflow #507835](https://mathoverflow.net/questions/507835).
-- **Verified scope:** Four-cycle incidence counting proves asymptotic $C_4$-free density $\le 3/4$ for all $n \ge 2$, settling Phan's $\frac{1}{2} + \frac{1}{2\sqrt{n}}$ conjecture completely for $n = 2, 3, 4$, paired with an explicit $\mathbb{F}_2^2$-parity construction attaining density $3/4$ for $n = 4$ (infinite lattice and all even-period quotients). Includes CPU verifier and PyTorch GPU notebook targeting $n = 5$ (open for $n \ge 5$).
-- **Package:** [`12-mo507835-phan-lattice/`](12-mo507835-phan-lattice/) (`NOTES.md`, `phan_periodic.py`, `colab_phan_gpu.ipynb`).
+- **Source** Richard P. Stanley, [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conjecture 5.2.
+- **Verified scope** Dominance vanishing and principal-slice nonnegativity in every degree. Strict positivity on admissible pairs for width at most three, and for width four when at most one part of size two appears across the outputs or either output matches the input's length or number of fours. Hook inputs and arbitrary-width extreme-rank outputs have nonnegative coefficients. The single-four first-layer formula is exact. Unrestricted width-four interior positivity remains open.
+- **Verification** The width-four scan covers 1,631,500 ordered classes in degrees 1 to 18, including 106,326 single-four identities. The one-two cone adds 36 positive base cases to the unmarked certificate. [Proof and certificate](11-mo475478-stanley-bivariate/ONE_TWO_PROOF.md).
+- **Lean** [`TwoColumnIdentity.lean`](11-mo475478-stanley-bivariate/TwoColumnIdentity.lean) checks the factorial cancellation. [`ExtremeRankFactor.lean`](11-mo475478-stanley-bivariate/ExtremeRankFactor.lean) checks the width-three factor expansion, all-order matrix trace relation and trace nonnegativity.
+
+### 12. Phan three-layer lattice $C_4$-free density 🟡
+
+- **Source** Veronica Phan, [MathOverflow #507835](https://mathoverflow.net/questions/507835).
+- **Verified scope** The universal $3/4$ counting bound proves the stronger proposed upper bound for $n = 2, 3, 4$. A parity pattern is optimal at $n=4$. At $n=5$, an eight-residue construction in the original finite boxes gives limiting density $29/40$, disproving the stronger bound, and wedge counting gives an upper bound of $11/15$. The exact maximum in dimension five remains open. [Proof and finite-box transfer](12-mo507835-phan-lattice/N5_COUNTEREXAMPLE.md).
+- **Lean and Python** [`PhanFiniteBlocks.lean`](12-mo507835-phan-lattice/PhanFiniteBlocks.lean) checks the residue shift, square certificate, block decomposition and counts, density comparison, and local wedge inequality. [`verify_phan_n5.py`](12-mo507835-phan-lattice/verify_phan_n5.py) independently checks the full coordinate torus.
 
 ---
 

@@ -13,7 +13,7 @@ All partitions in a coefficient have the same size. Write \(\mu\preceq\lambda\) 
 - Both outputs have no parts of size two.
 - At least one output has the same number of fours as the input, or at least one output has the same length as the input.
 
-All coefficients outside the dominance domain vanish, with no restrictions on the three widths. The empty triple has coefficient one.
+The [one-two extension](ONE_TWO_PROOF.md) proves the same strict positivity conclusion when exactly one part of size two occurs across the two outputs. All coefficients outside the dominance domain vanish, with no restrictions on the three widths. The empty triple has coefficient one.
 
 ## 1. The marker identity
 
@@ -70,7 +70,7 @@ This matrix has trace \(g\) and determinant \(hk\). Its eigenvalues \(r_1,r_2\) 
 \]
 Indeed, \(g+hx+k/x=(hx+r_1)(hx+r_2)/(hx)\) over the fraction field. Expanding \(\prod_a(hX_a+r_\ell)\) gives \(\sum_i E_i h^i r_\ell^{n-i}\). For \(i<j\), pair the two orders and use \(r_1r_2=hk\), leaving \(r_1^{j-i}+r_2^{j-i}\). For \(i=j\) there is one order and no trace factor. This argument gives an identity in the Laurent polynomial ring, so (5) also holds after specializations such as \(h=0\).
 
-Every entry of \(M\) has nonnegative coefficients in \(\ell_1,\ell_2\), hence so does every \(S_m\). This proves Laurent elementary positivity of (5), with support independent of \(\rho>0\). For \(n=3\), the only nonconstant trace polynomials required are \(g,\ g^2-2hk,\ g^3-3ghk\). The width-three explicit cancellations are these trace identities. The input forms at width three exhaust the output shapes because \(1,n-1,n\) are then all the ranks.
+Every entry of \(M\) has nonnegative coefficients in \(\ell_1,\ell_2\), hence so does every \(S_m\). This proves Laurent elementary positivity of (5), with support independent of \(\rho>0\). For \(n=3\), the only nonconstant trace polynomials required are \(g,\ g^2-2hk,\ g^3-3ghk\). The width-three explicit cancellations are these trace identities. [`ExtremeRankFactor.lean`](ExtremeRankFactor.lean) checks the width-three formula after clearing the denominator, the trace recurrence, and nonnegativity of the trace at nonnegative integer parameters. The input forms at width three exhaust the output shapes because \(1,n-1,n\) are then all the ranks.
 
 Only finitely many Laurent elementary monomials can appear in any fixed auxiliary degree. The constant auxiliary term of (5) is one and each term of auxiliary degree \(2j>0\) carries the factor \(\rho^j\). Since the positive \(\rho_i\) are summable, hence bounded, the sum of absolute coefficients over all choices of distinct factor indices converges in each fixed degree. This justifies the regrouping by zero index and the coefficient extraction in (2). The only negative elementary powers allowed at this stage are powers of \(D\). After the shift and extraction in (2), the result equals a symmetric polynomial, so independence of the \(E_i\) forces those negative exponents to vanish. This proves Theorem 1.
 

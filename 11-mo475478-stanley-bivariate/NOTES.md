@@ -10,7 +10,7 @@
   1. **Dominance vanishing theorem (all $d \ge 0$):** Proved $c^\lambda_{\alpha, \beta} = 0$ whenever $\alpha \not\preceq \lambda$ or $\beta \not\preceq \lambda$ in dominance order.
   2. **Principal-slice positivity theorem (all $d \ge 0$):** Proved $c^\lambda_{\lambda, \beta} = c^\lambda_{\beta, \lambda} = A_{\beta\lambda} \ge 0$ (equal to the count of binary $0/1$ matrices with row sums $\beta$ and column sums $\lambda'$), and $c^\lambda_{\lambda, \lambda} = 1$.
   3. **Exact verification through degree $d = 8$:** Checked all $15{,}859$ ordered classes $(\lambda, \alpha, \beta)$ via [`stanley_verify.py`](stanley_verify.py) (zero negative coefficients; $10{,}535$ zeros, all explained by dominance; $5{,}324$ strictly positive).
-  - **Open Gap:** Proving $c^\lambda_{\alpha, \beta} \ge 0$ in the interior region where both $\alpha \prec \lambda$ and $\beta \prec \lambda$.
+  - **Open Gap:** Unrestricted interior positivity. The [width-three proof](WIDTH_THREE_PROOF.md), [extreme-rank and width-four boundary proof](WIDTH_FOUR_AND_EXTREME_RANKS_PROOF.md), and [width-four one-two proof](ONE_TWO_PROOF.md) settle the listed interior families.
 
 ---
 

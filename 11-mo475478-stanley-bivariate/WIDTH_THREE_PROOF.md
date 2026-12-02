@@ -259,9 +259,10 @@ python3 -B verify_three.py --degree 16
 python3 -B verify_three.py --degree 24 --width-three-only
 lean --version
 lean TwoColumnIdentity.lean
+lean ExtremeRankFactor.lean
 lean ../07-oeis-a384350/WisemanA384350.lean
 ```
 
 The oracle constructs and inverts the elementary-to-monomial matrix using independent binary-margin enumeration. It compares every ordered output pair in the selected range, including dominance zeros, with the formula. These finite matrix comparisons check the formula and implementation. The formula matched 3,294,995 ordered coefficient classes through degree 16 with unrestricted output widths. With output widths at most three it matched 976,847 ordered classes through degree 24, including cases with eight threes.
 
-The repository root `lean-toolchain` pins Lean 4.36.0. Both Lean files use the default `Init` import only. `StanleyTwoColumn.binomial_balance` proves the cross-multiplied identity in Section 4. `WisemanA384350.wiseman_A384350_iff` proves the subset-by-subset equivalence underlying the enumerative identity in [OEIS A384350](https://oeis.org/A384350). A strict partition is represented by a list of distinct positive parts. Comparison with the singleton family depends only on its parts, so ordering does not affect the equivalence. Both theorems compile without proof placeholders or custom axioms.
+The repository root `lean-toolchain` pins Lean 4.36.0. All three Lean files use the default `Init` import only. [`ExtremeRankFactor.lean`](ExtremeRankFactor.lean) checks the denominator-cleared factor (8), its positive cancellation polynomials, and the matrix trace identities in arbitrary order. `StanleyTwoColumn.binomial_balance` proves the cross-multiplied identity in Section 4. `WisemanA384350.wiseman_A384350_iff` proves the subset-by-subset equivalence underlying the enumerative identity in [OEIS A384350](https://oeis.org/A384350). A strict partition is represented by a list of distinct positive parts. Comparison with the singleton family depends only on its parts, so ordering does not affect the equivalence. These theorems compile without proof placeholders or custom axioms.

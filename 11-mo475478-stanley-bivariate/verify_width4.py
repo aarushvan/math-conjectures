@@ -92,8 +92,11 @@ def verify(max_degree):
                     if not (value and lam[0] == 4):
                         continue
                     assert value > 0
-                    if 2 not in alpha and 2 not in beta:
+                    twos = alpha.count(2) + beta.count(2)
+                    if twos == 0:
                         totals["no-twos positives"] += 1
+                    if twos == 1:
+                        totals["one-two positives"] += 1
                     if lam.count(4) == max(alpha.count(4), beta.count(4)):
                         assert value == top_boundary(lam, alpha, beta)
                         totals["maximal-part boundary identities"] += 1

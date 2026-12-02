@@ -29,13 +29,13 @@ Numbers (`1.` to `9.` and `10.` to `12.`) are sequential catalogue indices match
 - 🟡 Partially Lean-verified (core lemma or algebraic sub-cases formalized in Lean `v4.36.0` core; full result proved in prose and checked by exact Python/C/C++ verifiers).
 - ⬜ No Lean verification (line-by-line audited proof or disproof with reproducible Python or C verifier).
 
-## Partial results and reductions
+## Further results and reductions
 
 | # | Problem | Source | Verified scope | Lean |
 | ---: | :--- | :--- | :--- | :---: |
 | **10.** | [Periodic points of `{132, 213}`-avoiding stack sorting](10-berlow-stack-sorting-132-213/) | [arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1 | First-return reduction, periods $1$ to $3$ excluded for all $n$, exhausted through $n = 12$; open for $n \ge 13$, period $\ge 4$ | ⬜ |
-| **11.** | [Stanley bivariate monomial positivity](11-mo475478-stanley-bivariate/) | [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conj. 5.2 | Dominance vanishing, principal slice, **all width $\le 3$ $(3^T, 2^A, 1^B)$**, all hooks $(a, 1^k)$, arbitrary-width extreme ranks $\{1, n-1, n\}$, and width-4 no-twos & boundary slices proved for all $d \ge 0$; general width $\ge 4$ interior open | 🟡 |
-| **12.** | [Phan three-layer lattice C₄-free density](12-mo507835-phan-lattice/) | [MathOverflow #507835](https://mathoverflow.net/questions/507835) | Upper bound proved for $n = 2, 3, 4$ with exact $\mathbb{F}_2^2$-parity construction at $3/4$ for $n = 4$; open for $n \ge 5$ | ⬜ |
+| **11.** | [Stanley bivariate monomial positivity](11-mo475478-stanley-bivariate/) | [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conj. 5.2 | Dominance vanishing, principal slice, **all width $\le 3$ $(3^T, 2^A, 1^B)$**, all hooks $(a, 1^k)$, arbitrary-width extreme ranks $\{1, n-1, n\}$, and [width-4 at-most-one-two and boundary slices](11-mo475478-stanley-bivariate/ONE_TWO_PROOF.md) proved in every degree. Lean checks the [two-column identity](11-mo475478-stanley-bivariate/TwoColumnIdentity.lean) and [Bessel factor algebra](11-mo475478-stanley-bivariate/ExtremeRankFactor.lean). General width-four interior with more twos remains open | 🟡 |
+| **12.** | [Phan three-layer lattice C₄-free density](12-mo507835-phan-lattice/) | [MathOverflow #507835](https://mathoverflow.net/questions/507835) | Stronger bound holds for $n = 2, 3, 4$ and is [false for $n=5$](12-mo507835-phan-lattice/N5_COUNTEREXAMPLE.md) by a density-$29/40$ construction. The $n=5$ maximum asymptotic density is at most $11/15$. [Lean](12-mo507835-phan-lattice/PhanFiniteBlocks.lean) checks the residues and finite blocks | 🟡 |
 
 ## Layout
 
@@ -55,7 +55,7 @@ flowchart LR
     Exact --> CI
 ```
 
-Requires Lean `leanprover/lean4:v4.36.0` (managed automatically by `elan` via `lean-toolchain`; zero Mathlib downloads), Python 3.9+ (standard library only), and `clang` / `clang++`.
+Requires Lean `leanprover/lean4:v4.36.0` (managed automatically by `elan` via `lean-toolchain`; zero Mathlib downloads), Python 3.10+ (standard library only), and `clang` / `clang++`.
 
 Run the full verification suite:
 
