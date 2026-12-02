@@ -13,6 +13,7 @@ LEAN_FILES=(
   07-oeis-a384350/WisemanA384350.lean
   08-oeis-a383093/WisemanA383093.lean
   09-shuffle-antisquares/ShuffleAntiSquares.lean
+  11-mo475478-stanley-bivariate/TwoColumnIdentity.lean
 )
 
 echo "=== 1. Checking Lean 4 files for sorry/admit/unsafe/custom axioms ==="
@@ -29,7 +30,7 @@ if grep -rn $'\xe2\x80\x94' --exclude-dir=.git --exclude="verify_a377090" --excl
 fi
 echo "Clean: zero em dashes across repository."
 
-echo "=== 3. Kernel-checking all 8 Lean 4 proofs (leanprover/lean4:v4.36.0) ==="
+echo "=== 3. Kernel-checking all 9 Lean 4 proofs (leanprover/lean4:v4.36.0) ==="
 for f in "${LEAN_FILES[@]}"; do
   echo "--- Compiling $f ---"
   if ! OUT="$(lean "$f" 2>&1)"; then
@@ -42,7 +43,7 @@ for f in "${LEAN_FILES[@]}"; do
     exit 1
   fi
 done
-echo "All 8 Lean 4 files kernel-checked cleanly."
+echo "All 9 Lean 4 files kernel-checked cleanly."
 
 echo "=== 4. Running Python verifiers across Tracks 01..12 ==="
 python3 01-dihedral-shuffle-squares/verify_dihedral.py
@@ -59,6 +60,9 @@ python3 11-mo475478-stanley-bivariate/stanley_verify.py --degree 8
 python3 11-mo475478-stanley-bivariate/verify_two_column.py
 python3 11-mo475478-stanley-bivariate/verify_hooks.py
 python3 11-mo475478-stanley-bivariate/verify_single_three.py --degree 10
+python3 11-mo475478-stanley-bivariate/verify_strict_three.py
+python3 11-mo475478-stanley-bivariate/audit_edges.py
+python3 11-mo475478-stanley-bivariate/verify_width4.py --degree 10
 python3 12-mo507835-phan-lattice/phan_periodic.py --dimensions 2 3 4 --periods 3 4 6 --steps 6000 --restarts 3
 
 echo "=== 5. Compiling and running C / C++ verifiers ==="
