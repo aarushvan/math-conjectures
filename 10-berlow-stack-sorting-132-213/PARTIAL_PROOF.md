@@ -7,9 +7,10 @@
   1. Every orbit visits permutations beginning with $n$ and permutations beginning with $1$ infinitely often (via an explicit binary-weight descent), reducing the conjecture to a first-return map $R_n : S_{n-1} \to S_{n-1}$.
   2. Exact decomposition of $f$ on the first letter, giving $f(n\rho) = W(\rho)n$ where $W = s_{21}$ is West's classical stack sort.
   3. Complete exclusion of non-monotone periodic points of period $1$, $2$, or $3$ for all $n \ge 1$.
-  4. **Exhaustive computational proof through $n = 12$** (every permutation in $S_1 \dots S_{12}$ reaches $\{\mathrm{id}_n, \mathrm{id}_n^r\}$, checking all $578{,}290$ distinct classical images at $n = 12$).
-  - **Open Gap:** Any counterexample to the general conjecture for $T = \{132, 213\}$ must have size $n \ge 13$ and least period $\ge 4$.
-- **Verifier:** [`verify_berlow_132_213.py`](verify_berlow_132_213.py) (`python3 verify_berlow_132_213.py --through-12`).
+  4. **Exhaustive computational proof through $n = 13$** (every permutation in $S_1 \dots S_{13}$ reaches $\{\mathrm{id}_n, \mathrm{id}_n^r\}$, checking all $4{,}803{,}696$ distinct classical images at $n = 13$).
+  - **Open Gap:** Any counterexample to the general conjecture for $T = \{132, 213\}$ must have size $n \ge 14$ and least period $\ge 4$.
+- **Verifier:** [`verify_berlow_132_213.py`](verify_berlow_132_213.py) (`python3 verify_berlow_132_213.py --through 13`).
+- **Lean:** [BerlowMaxStart.lean](BerlowMaxStart.lean) proves the literal stack-rule equivalence, permutation preservation, last-letter invariant, and largest-first decomposition. The binary-weight descent and remaining cycle arguments below are proved in prose.
 - **Companion Track:** See [`06-berlow-stack-sorting`](../06-berlow-stack-sorting/PROOF.md) for the complete all-$n$ resolution of the $\{213, 231\}$ map from Conjecture 5.1.
 
 ---
@@ -72,13 +73,13 @@ For $\rho \in S_{n-1}$, define $R_n(\rho) := \sigma \in S_{n-1}$ by starting at 
 
 ---
 
-## 5. Exhaustive Verification Through $n = 12$
+## 5. Exhaustive Verification Through $n = 13$
 
-**Proposition 8.** For all $1 \le n \le 12$, $\{\mathrm{id}_n, \mathrm{id}_n^r\}$ is the unique cycle of $f = s_{\{132, 213\}}$ on $S_n$.
+**Proposition 8.** For all $1 \le n \le 13$, $\{\mathrm{id}_n, \mathrm{id}_n^r\}$ is the unique cycle of $f = s_{\{132, 213\}}$ on $S_n$.
 
 By Corollary 4 and Lemma 2, every cycle visits an image $f(n\rho) = W(\rho)n$ with $W(\rho) \in W(S_{n-1})$. The recurrence
 $$\mathcal{I}(A) = \bigcup_{L \sqcup U = A \setminus \{\max A\}} \{ v w \max(A) : v \in \mathcal{I}(L),\ w \in \mathcal{I}(U) \}$$
-enumerates all distinct classical outputs in $W(S_{n-1})$, and [`verify_berlow_132_213.py`](verify_berlow_132_213.py) exhaustively traces forward orbits of every single state through $n = 12$ (matching literal triple-check dynamics on $S_1 \dots S_7$):
+enumerates all distinct classical outputs in $W(S_{n-1})$, and [`verify_berlow_132_213.py`](verify_berlow_132_213.py) exhaustively traces forward orbits of every single state through $n = 13$ (matching literal triple-check dynamics on $S_1 \dots S_7$):
 
 | $n$ | State Space Checked | Distinct States Checked | Result |
 | ---: | :--- | ---: | :--- |
@@ -88,5 +89,6 @@ enumerates all distinct classical outputs in $W(S_{n-1})$, and [`verify_berlow_1
 | $10$ | $W(S_9)n$ | $11{,}033$ | All reach $\mathrm{id}_{10}$ |
 | $11$ | $W(S_{10})n$ | $76{,}028$ | All reach $\mathrm{id}_{11}$ |
 | $12$ | $W(S_{11})n$ | $578{,}290$ | All reach $\mathrm{id}_{12}$ |
+| $13$ | $W(S_{12})n$ | $4{,}803{,}696$ | All reach $\mathrm{id}_{13}$ |
 
-**Remaining Open Step:** Showing that the first-return map $R_n : S_{n-1} \to S_{n-1}$ has only the fixed point $(n-1, \dots, 1)$ for all $n \ge 13$ (equivalently excluding cycles of period $\ge 4$ for $n \ge 13$).
+**Remaining Open Step:** Showing that the first-return map $R_n : S_{n-1} \to S_{n-1}$ has $(n-1, \dots, 1)$ as its only periodic orbit for all $n \ge 14$. This is equivalent to excluding nonmonotone cycles of period $\ge 4$ in those sizes.

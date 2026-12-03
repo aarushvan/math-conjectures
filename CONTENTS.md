@@ -20,13 +20,13 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 - **Result:** A multiset partition $\lambda$ admits a constant-block decomposition with pairwise distinct sums iff $\lambda$ admits a permutation whose maximal constant runs have pairwise distinct sums. Taking a minimum-block decomposition of size $m$, merging the largest $v$-block with another $v$-block beats minimality unless $2k_v \le m + 1$ for every part value $v$, guaranteeing conflict-free interleaving. Checked exhaustively through $n = 22$.
 - **Package:** [`02-oeis-a382427-a381717/`](02-oeis-a382427-a381717/) (`PROOF.md`, `WisemanA382427.lean`, `verify_a382427.py`).
 
-### 03. Prime-difference greedy deviation bound ⬜
+### 03. Prime-difference greedy deviation bound 🟡
 - **Source:** M. F. Hasler, [OEIS A377090](https://oeis.org/A377090) (Feb 2025).
-- **Verdict:** False for $n \ge 370{,}313$.
+- **Verdict:** The explicit bound fails at $n=370{,}313$.
 - **Result:** The conjectured bound
   $$\bigl\lvert \lvert a(n)\rvert - n/2 \bigr\rvert < 2\ln(n+2)$$
   first fails at $n = 370{,}313$ with $a(370{,}313) = -185{,}183$ ($\lvert d(n)\rvert = 26.5 \ge 2\ln(370{,}315) \approx 25.644219$). Computation in C through $n = 10{,}000{,}000$ records `361` violations, peak ratio `1.309077` against $2\ln(n+2) \approx 29.028094$ at $n = 2{,}010{,}806$ ($a(n) = -1{,}005{,}441$, $\lvert d(n)\rvert = 38.0$), and peak deviation $\lvert d(n)\rvert = 39.0$ at $n = 4{,}652{,}436$ ($a(n) = 2{,}326{,}179$).
-- **Package:** [`03-oeis-a377090/`](03-oeis-a377090/) (`DISPROOF.md`, `verify_a377090.c`).
+- **Package:** [`03-oeis-a377090/`](03-oeis-a377090/) (`DISPROOF.md`, `HaslerLogCertificate.lean`, `verify_a377090.c`). The Lean certificate checks the integer comparisons used for the logarithmic threshold at the C-computed witness.
 
 ### 04. Anti-run constant-run lengths ✅
 - **Source:** Gus Wiseman, [OEIS A384890](https://oeis.org/A384890) (2025).
@@ -39,8 +39,8 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 - **Verdict:** True for all integers $2 \le m \le n$ and $1 \le k < m$, including uniqueness of equality ($k \ge 2$).
 - **Result:** For real vectors $x \in \mathbb{R}^n$ of arbitrary sign with $\max_j x_j \le \frac{1}{m-1}$, $e_1(x) = 1$, and $e_j(x) \ge 0$ ($1 \le j \le m$),
   $$e_k(x) \ge \frac{1}{(m-1)^k}\binom{m-1}{k},$$
-  with equality for $2 \le k < m$ iff $(m-1)x$ is a permutation of $(1^{m-1}, 0^{n-m+1})$. After rescaling $y_i = (m-1)x_i \le 1$, boundary minimizers drop from $m$ to $m - 1$ by a Strong Dropping Lemma via Hermite-Biehler and Gauss-Lucas interlacing, while interior minimizers ($y_i < 1$) are eliminated by a 3-variable cubic perturbation $g_\epsilon(t) = g(t) - \epsilon(t + h_{m-2}/h_{m-3})$ via Newton's inequalities and IVT root splitting. Lean 4 checks pure ring certificates for $m = 3, 4, 5$.
-- **Package:** [`05-mo476077-johnston/`](05-mo476077-johnston/) (`PROOF.md`, `JohnstonEsymmM345.lean`, `python/`, `cpp/`, `results/search_report.md`).
+  with equality for $2 \le k < m$ iff $(m-1)x$ is a permutation of $(1^{m-1}, 0^{n-m+1})$. After rescaling $y_i = (m-1)x_i \le 1$, boundary minimizers drop from $m$ to $m - 1$ by a Strong Dropping Lemma via Hermite-Biehler and Gauss-Lucas interlacing, while interior minimizers ($y_i < 1$) are eliminated by a 3-variable cubic perturbation $g_\epsilon(t) = g(t) - \epsilon(t + h_{m-2}/h_{m-3})$ via Newton's inequalities and IVT root splitting. Lean checks ring certificates for $m = 3, 4, 5$ and proves $e_2(y)\ge1$ over rational lists with $y_i\le1$, $e_1(y)=2$ and $e_3(y)\ge0$.
+- **Package:** [`05-mo476077-johnston/`](05-mo476077-johnston/) (`PROOF.md`, `JohnstonEsymmM345.lean`, `JohnstonM3LowerBound.lean`, `python/`, `cpp/`, `results/search_report.md`).
 
 ### 06. Periodic points of `{213, 231}`-avoiding stack sorting ✅
 - **Source:** Katalin Berlow, *Restricted stacks as functions* ([arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1); Owen Zhang, *The Order of the (123, 132)-Avoiding Stack Sort* ([arXiv:2405.01854](https://arxiv.org/abs/2405.01854), Conj. 4.2).
@@ -74,17 +74,17 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 
 ## Further results and reductions (`10` to `12`)
 
-### 10. Periodic points of `{132, 213}`-avoiding stack sorting ⬜
+### 10. Periodic points of `{132, 213}`-avoiding stack sorting 🟡
 - **Source:** K. Berlow ([arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1) / O. Zhang ([arXiv:2405.01854](https://arxiv.org/abs/2405.01854), Conj. 4.2); conjugate to $\{231, 312\}$.
-- **Verified scope:** Binary-weight descent forces every orbit to hit $1$-first and $n$-first permutations infinitely often ($f(n\rho) = W(\rho)n$), reducing cycles for all $n$ to the first-return map $R_n : S_{n-1} \to S_{n-1}$; periods $1, 2, 3$ are excluded for all $n \ge 1$, and exhaustive tracing verifies $\{\mathrm{id}_n, \mathrm{id}_n^r\}$ through $n = 12$ (`578,290` states at $n = 12$). Open for $n \ge 13$ and least period $\ge 4$.
-- **Package:** [`10-berlow-stack-sorting-132-213/`](10-berlow-stack-sorting-132-213/) (`PARTIAL_PROOF.md`, `verify_berlow_132_213.py`).
+- **Verified scope:** Binary-weight descent forces every orbit to hit $1$-first and $n$-first permutations infinitely often ($f(n\rho) = W(\rho)n$), reducing cycles for all $n$ to the first-return map $R_n : S_{n-1} \to S_{n-1}$; nonmonotone least periods $1, 2, 3$ are excluded for all $n \ge 1$. Exhaustive tracing verifies $\{\mathrm{id}_n, \mathrm{id}_n^r\}$ through $n = 13$ (`4,803,696` states at $n = 13$). Open for $n \ge 14$ and least period $\ge 4$. Lean proves the largest-first decomposition.
+- **Package:** [`10-berlow-stack-sorting-132-213/`](10-berlow-stack-sorting-132-213/) (`PARTIAL_PROOF.md`, `BerlowMaxStart.lean`, `verify_berlow_132_213.py`).
 
 ### 11. Stanley bivariate monomial positivity 🟡
 
 - **Source** Richard P. Stanley, [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conjecture 5.2.
-- **Verified scope** Dominance vanishing and principal-slice nonnegativity in every degree. Strict positivity on admissible pairs for width at most three, and for width four when at most one part of size two appears across the outputs or either output matches the input's length or number of fours. Hook inputs and arbitrary-width extreme-rank outputs have nonnegative coefficients. The single-four first-layer formula is exact. Unrestricted width-four interior positivity remains open.
-- **Verification** The width-four scan covers 1,631,500 ordered classes in degrees 1 to 18, including 106,326 single-four identities. The one-two cone adds 36 positive base cases to the unmarked certificate. [Proof and certificate](11-mo475478-stanley-bivariate/ONE_TWO_PROOF.md).
-- **Lean** [`TwoColumnIdentity.lean`](11-mo475478-stanley-bivariate/TwoColumnIdentity.lean) checks the factorial cancellation. [`ExtremeRankFactor.lean`](11-mo475478-stanley-bivariate/ExtremeRankFactor.lean) checks the width-three factor expansion, all-order matrix trace relation and trace nonnegativity.
+- **Verified scope** Dominance vanishing and principal-slice nonnegativity in every degree. Strict positivity on admissible pairs for width at most three, and for width four when at most one part of size two appears across the outputs or either output matches the input's length or number of fours. Hook inputs and arbitrary-width extreme-rank outputs have nonnegative coefficients. The all-layer recurrence recovers width-four coefficients from width-three Hadamard products. Unrestricted width-four interior positivity remains open.
+- **Verification** The width-four scan covers 1,631,500 ordered classes in degrees 1 to 18, including 106,326 single-four identities and 387,697 identities with multiple input fours. The one-two cone adds 36 positive base cases to the unmarked certificate. [Proof and certificate](11-mo475478-stanley-bivariate/ONE_TWO_PROOF.md).
+- **Lean** [`TwoColumnIdentity.lean`](11-mo475478-stanley-bivariate/TwoColumnIdentity.lean) checks the factorial cancellation. [`ExtremeRankFactor.lean`](11-mo475478-stanley-bivariate/ExtremeRankFactor.lean) checks the width-three factor expansion, all-order matrix trace relation and trace nonnegativity. [`WidthThreeSupport.lean`](11-mo475478-stanley-bivariate/WidthThreeSupport.lean) checks finite-product coefficient nonnegativity and support invariance under replacing positive integer weights by 1.
 
 ### 12. Phan three-layer lattice $C_4$-free density 🟡
 
@@ -98,7 +98,7 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 
 - Track `05`: Lean 4 checks pure polynomial-ring certificates for $m = 3, 4, 5$; arbitrary $2 \le m \le n$ is proved by mathematical induction in [`05-mo476077-johnston/PROOF.md`](05-mo476077-johnston/PROOF.md).
 - Track `06`: Lean 4 formally proves exact equivalence with literal `{213, 231}`-avoidance (`s213_231_literal_eq`), the $3n - 7$ convergence bound (`berlow_convergence_3n_minus_7`, $n \ge 3$), and full periodic-point classification (`berlow_conjecture_5_1_213_231`, $n \ge 1$) for $T = \{213, 231\}$.
-- Track `10` covers $T = \{132, 213\}$ / $\{231, 312\}$; general period $\ge 4$ for $n \ge 13$ remains open.
+- Track `10` covers $T = \{132, 213\}$ / $\{231, 312\}$; least period $\ge 4$ for $n \ge 14$ remains open.
 - Tracks `11` and `12` explicitly state their settled cases and open gaps inside their `NOTES.md` files.
 
 ## Primary sources

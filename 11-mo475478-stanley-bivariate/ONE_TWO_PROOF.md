@@ -53,7 +53,7 @@ The script enumerates the integer triples through degree 82, retaining 36 that a
 
 ## Scope and reproduction
 
-This extends the all-degree slice to outputs with zero or one two in total. For example, the interior triple with input `(4,4)` and outputs `(4,2,1,1)` and `(4,3,1)` has coefficient 28. The two boundary reductions continue to allow any number of twos. For general interior pairs with two or more twos, the first-layer identity for a single four remains an exact signed formula. The full width-four scan checks 1,631,500 ordered classes in degrees 1 to 18, including 32,350 admissible width-four one-two classes and 106,326 single-four identities. General positivity beyond the finite range in the unresolved interior remains open.
+This extends the all-degree slice to outputs with zero or one two in total. For example, the interior triple with input `(4,4)` and outputs `(4,2,1,1)` and `(4,3,1)` has coefficient 28. The two boundary reductions continue to allow any number of twos. For general interior pairs with two or more twos, the [maximal-part layer recurrence](WIDTH_FOUR_AND_EXTREME_RANKS_PROOF.md#6-all-maximal-part-layers-from-products-in-one-fewer-marker) gives exact signed formulas at every layer. The full width-four scan checks 1,631,500 ordered classes in degrees 1 to 18, including 32,350 admissible width-four one-two classes and 106,326 single-four identities. General positivity beyond the finite range in the unresolved interior remains open.
 
 ~~~sh
 python3 -B verify_one_two.py

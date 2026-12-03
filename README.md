@@ -15,9 +15,9 @@ Authored by **Aarush Vankadari (`@aarushvan`)** and **Neon**.
 | ---: | :--- | :--- | :--- | :---: |
 | **1.** | [Dihedral shuffle squares for ternary words](01-dihedral-shuffle-squares/) | [arXiv:2308.13882v2](https://arxiv.org/abs/2308.13882v2), Conj. 2 | Disproved ($2n \ge 8$) | ✅ |
 | **2.** | [Constant-block vs. distinct run-sum partitions](02-oeis-a382427-a381717/) | [OEIS A382427](https://oeis.org/A382427) / [A381717](https://oeis.org/A381717) | Proved (all $n$) | ✅ |
-| **3.** | [Prime-difference greedy deviation bound](03-oeis-a377090/) | [OEIS A377090](https://oeis.org/A377090) | Disproved ($n \ge 370{,}313$) | ⬜ |
+| **3.** | [Prime-difference greedy deviation bound](03-oeis-a377090/) | [OEIS A377090](https://oeis.org/A377090) | Explicit bound disproved at $n = 370{,}313$ | 🟡 |
 | **4.** | [Anti-run constant-run lengths](04-oeis-a384890/) | [OEIS A384890](https://oeis.org/A384890) | Proved (all $n$) | ✅ |
-| **5.** | [Elementary symmetric polynomial lower bounds](05-mo476077-johnston/) | [MathOverflow #476077](https://mathoverflow.net/questions/476077/bounding-elementary-symmetric-polynomials-away-from-zero) | Proved ($2 \le m \le n$) | 🟡 |
+| **5.** | [Elementary symmetric polynomial lower bounds](05-mo476077-johnston/) | [MathOverflow #476077](https://mathoverflow.net/questions/476077/bounding-elementary-symmetric-polynomials-away-from-zero) | Proved ($2 \le m \le n$), including a Lean lower bound for rational $m=3$, $k=2$ | 🟡 |
 | **6.** | [Periodic points of `{213, 231}`-avoiding stack sorting](06-berlow-stack-sorting/) | [arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1 | Proved (all $n \ge 1$) | ✅ |
 | **7.** | [Disjoint strict-partition families](07-oeis-a384350/) | [OEIS A384350](https://oeis.org/A384350) | Proved (all $n$) | ✅ |
 | **8.** | [Common-sum block partitions Möbius identity](08-oeis-a383093/) | [OEIS A383093](https://oeis.org/A383093) / [A323774](https://oeis.org/A323774) | Proved (all $n \ge 1$) | ✅ |
@@ -26,15 +26,15 @@ Authored by **Aarush Vankadari (`@aarushvan`)** and **Neon**.
 Numbers (`1.` to `9.` and `10.` to `12.`) are sequential catalogue indices matching repository directory order (`01-` to `12-`), not importance rankings.
 
 - ✅ Fully Lean-verified (end-to-end theorem proved in zero-dependency Lean `v4.36.0` core; zero `sorry`, zero custom axioms).
-- 🟡 Partially Lean-verified (core lemma or algebraic sub-cases formalized in Lean `v4.36.0` core; full result proved in prose and checked by exact Python/C/C++ verifiers).
+- 🟡 Partially Lean-verified (core lemma or algebraic case formalized in Lean `v4.36.0` core, with the further scope in the linked proof and verifiers).
 - ⬜ No Lean verification (line-by-line audited proof or disproof with reproducible Python or C verifier).
 
 ## Further results and reductions
 
 | # | Problem | Source | Verified scope | Lean |
 | ---: | :--- | :--- | :--- | :---: |
-| **10.** | [Periodic points of `{132, 213}`-avoiding stack sorting](10-berlow-stack-sorting-132-213/) | [arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1 | First-return reduction, periods $1$ to $3$ excluded for all $n$, exhausted through $n = 12$; open for $n \ge 13$, period $\ge 4$ | ⬜ |
-| **11.** | [Stanley bivariate monomial positivity](11-mo475478-stanley-bivariate/) | [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conj. 5.2 | Dominance vanishing, principal slice, **all width $\le 3$ $(3^T, 2^A, 1^B)$**, all hooks $(a, 1^k)$, arbitrary-width extreme ranks $\{1, n-1, n\}$, and [width-4 at-most-one-two and boundary slices](11-mo475478-stanley-bivariate/ONE_TWO_PROOF.md) proved in every degree. Lean checks the [two-column identity](11-mo475478-stanley-bivariate/TwoColumnIdentity.lean) and [Bessel factor algebra](11-mo475478-stanley-bivariate/ExtremeRankFactor.lean). General width-four interior with more twos remains open | 🟡 |
+| **10.** | [Periodic points of `{132, 213}`-avoiding stack sorting](10-berlow-stack-sorting-132-213/) | [arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1 | First-return reduction and exclusion of nonmonotone least periods $1$ to $3$ for all $n$. Exact exhaustion through $n = 13$. Lean checks the largest-first decomposition. Open for $n \ge 14$, least period $\ge 4$ | 🟡 |
+| **11.** | [Stanley bivariate monomial positivity](11-mo475478-stanley-bivariate/) | [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conj. 5.2 | Dominance vanishing, principal slice, **all width $\le 3$ $(3^T, 2^A, 1^B)$**, all hooks $(a, 1^k)$, arbitrary-width extreme ranks $\{1, n-1, n\}$, and [width-4 at-most-one-two and boundary slices](11-mo475478-stanley-bivariate/ONE_TWO_PROOF.md) proved in every degree. The [maximal-part layer recurrence](11-mo475478-stanley-bivariate/WIDTH_FOUR_AND_EXTREME_RANKS_PROOF.md#6-all-maximal-part-layers-from-products-in-one-fewer-marker) gives exact signed formulas for every width-four coefficient. Lean checks the [finite width-three Bessel support reduction](11-mo475478-stanley-bivariate/WidthThreeSupport.lean). General width-four interior positivity remains open | 🟡 |
 | **12.** | [Phan three-layer lattice C₄-free density](12-mo507835-phan-lattice/) | [MathOverflow #507835](https://mathoverflow.net/questions/507835) | Stronger bound holds for $n = 2, 3, 4$ and is [false for $n=5$](12-mo507835-phan-lattice/N5_COUNTEREXAMPLE.md) by a density-$29/40$ construction. The $n=5$ maximum asymptotic density is at most $11/15$. [Lean](12-mo507835-phan-lattice/PhanFiniteBlocks.lean) checks the residues and finite blocks | 🟡 |
 
 ## Layout

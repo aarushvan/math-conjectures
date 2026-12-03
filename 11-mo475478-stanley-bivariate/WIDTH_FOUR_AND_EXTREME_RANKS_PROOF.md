@@ -128,6 +128,35 @@ C^{(n,\tau)}_{\alpha,\beta}
 \]
 where the bracket means coefficient of the specified elementary monomial. In fact the entire difference is divisible by \(E_{n-1}\). This formula includes the input \((4,2^A,1^B)\) when \(n=4\) and neither output has a four. It involves subtraction, and no general positivity inequality for the difference is used in Theorem 2.
 
+## 6. All maximal-part layers from products in one fewer marker
+
+Fix any width bound \(n\ge 2\) and two outputs \(\alpha,\beta\) of equal size \(d\) and width at most \(n\). Write \(Z=X_n\) and take \(E_i\) in the first \(n-1\) markers for the rest of this section, with \(E_0=1\) and \(E_n=0\). Define the substitution operator
+\[
+T_j H=[Z^j]H(E_1+Z,E_2+ZE_1,\ldots,E_{n-1}+ZE_{n-2})
+\]
+on polynomials \(H\) in these elementary variables. On \(G_\tau\) it sums the elementary products for the choices of \(j\) distinct rows of \(\tau\) to decrement once. Multiplicities count choices among equal rows and zero parts are deleted.
+
+For a shape \(\mu\) of width at most \(n\), let \(L_p(\mu)\) be the sum of \(G_\gamma\) over the choices of \(p\) rows to decrement once, required to include every row of length \(n\). This is the \(Z^p\) layer of \(G_\mu\) in \(n\) markers. In the elementary ring on \(n-1\) markers put
+\[
+H_p=L_p(\alpha)\odot L_p(\beta),\qquad
+F_p=\sum_{\tau_1<n} C^{(n^p,\tau)}_{\alpha,\beta}G_\tau ,
+\]
+where the tails \(\tau\) have size \(d-np\) and may be empty. Then
+\[
+\boxed{\displaystyle
+F_p=E_{n-1}^{-p}\left(H_p-\sum_{j=0}^{p-1}E_{n-1}^{j} T_{p-j}F_j\right).} \tag{8}
+\]
+
+Indeed, the ordinary Hadamard product matches exponents of \(Z\), so its \(p\)-th layer is \(H_p\). On the elementary side of (1), the basis element for \((n^j,\tau)\) substitutes to \((ZE_{n-1})^j G_\tau(E_1+Z,\ldots,E_{n-1}+ZE_{n-2})\). Terms with \(j>p\) vanish in this layer. The \(j=p\) contribution is exactly \(E_{n-1}^p F_p\), proving both the recurrence and exact divisibility in the elementary polynomial ring. The layers below \(\max(\alpha'_n,\beta'_n)\) are zero, and the first layer above zero recovers (7) when both outputs lack a maximal part. If the input and either output have the same number of maximal parts, the sum in (8) vanishes and gives (6).
+
+For an admissible triple with \(p=\lambda'_n\), start the recurrence at \(q=\max(\alpha'_n,\beta'_n)\). Its triangular system has \(1+p-q\) layers. The rectangular complement from Section 4 gives a second system of the same form. In the complement the input has \(R-\ell(\lambda)\) maximal parts and the larger output count is \(R-\min(\ell(\alpha),\ell(\beta))\). Choosing the shorter system therefore requires only
+\[
+1+\min\{\lambda'_n-\max(\alpha'_n,\beta'_n),\ \min(\ell(\alpha),\ell(\beta))-\ell(\lambda)\}
+\]
+layers. For example, if either slack is one, the coefficient is recovered from two layers even if both original outputs contain arbitrarily many twos and the input has arbitrarily many fours.
+
+At \(n=4\) this reduces every interior coefficient to width-three products and explicit binomial row-choice multiplicities. For example, with \(\lambda=(4,4,2)\), \(\alpha=(2^5)\), and \(\beta=(3,3,2,2)\), the coefficient of \(E_3^2 E_2\) in \(H_2\) is 4,340, the lower-layer correction is 2,270, and (8) gives 2,070. Both outputs have multiple twos and the input has a two. The subtraction leaves an inequality between \(H_p\) and the correction in (8). The positivity of the width-three products and the existing zero-two and one-two cone certificates supply no bound for that inequality in the general interior.
+
 ## Reproduction
 
 Run these commands from this directory with Python 3.10 or newer. The scripts read the adjacent reference verifier using \(\texttt{runpy}\).
@@ -135,7 +164,7 @@ Run these commands from this directory with Python 3.10 or newer. The scripts re
 ~~~sh
 python3 -B verify_generating.py --degree 12
 python3 -B cone_certificate.py
-python3 -B verify_width4.py --degree 16
+python3 -B verify_width4.py --degree 18
 ~~~
 
-The kernel check compares 651 exact rational single-marker coefficients, and checks (5) in widths three through six by explicit ordinary Laurent expansion. It checks 23,912 oriented coefficient classes in degrees 1 through 12 against the binary-margin verifier. The width-four scan checks 665,548 ordered classes in degrees 1 through 16, including 50,601 single-four identities, 44,844 maximal-part boundary identities, and 36,096 length boundary identities. These counts exclude degree zero, whose single coefficient equals one.
+The kernel check compares 651 exact rational single-marker coefficients, and checks (5) in widths three through six by explicit ordinary Laurent expansion. It checks 23,912 oriented coefficient classes in degrees 1 through 12 against the binary-margin verifier. The width-four scan checks 1,631,500 ordered classes in degrees 1 through 18 against independent binary-margin inversion. This includes 106,326 single-four identities, 387,697 identities with at least two input fours, 104,513 maximal-part boundary identities, and 80,459 length boundary identities. Among the multiple-four checks, 146,617 are strictly positive interior classes with at least two twos across the outputs. These counts exclude degree zero, whose single coefficient equals one.

@@ -7,9 +7,9 @@ For all degrees $d \ge 0$, proves:
 - **All width-at-most-two partitions** $(2^r, 1^{d-2r})$: exact closed factorial formula, strictly positive on every dominance-allowed pair (factorial cancellation formalized in [`TwoColumnIdentity.lean`](TwoColumnIdentity.lean)).
 - **All hook partitions** $(a, 1^k)$: nonnegativity in every degree via independence-polynomial deletion identities.
 - **All width-at-most-three partitions** $(3^T, 2^A, 1^B)$: strictly positive iff both output partitions are dominated by the input, proved in every degree via Bessel product factorization and 27 generating cases.
-- **Arbitrary-width extreme ranks and width-four slices**: nonnegativity for all $\lambda$ of arbitrary width $n \ge 3$ when both outputs have parts in $\{1, n-1, n\}$; strict positivity at width $\le 4$ whenever both outputs have no parts of size $2$ or when either output matches $\lambda$'s count of $4$s or length.
+- **Arbitrary-width extreme ranks and width-four slices**: nonnegativity for all $\lambda$ of arbitrary width $n \ge 3$ when both outputs have parts in $\{1, n-1, n\}$; strict positivity at width $\le 4$ whenever at most one part of size $2$ occurs across the outputs or when either output matches $\lambda$'s count of $4$s or length.
 
-The single-four first-layer identity gives an exact signed formula. General interior positivity with two or more twos across width-four outputs remains open. The exact width-four scan checks all 1,631,500 ordered classes in degrees 1 to 18.
+The maximal-part layer recurrence gives an exact signed formula for every width-four coefficient from width-three products. The scan checks all 1,631,500 ordered classes in degrees 1 to 18, including 387,697 with at least two input fours that were checked against the recurrence. General interior positivity with two or more twos across the outputs remains open.
 
 - [General partial proofs and exact degree table](NOTES.md)
 - [All width-at-most-two partitions proof](TWO_COLUMN_PROOF.md)
@@ -19,6 +19,7 @@ The single-four first-layer identity gives an exact signed formula. General inte
 - [Width-four and arbitrary-width extreme-rank proofs](WIDTH_FOUR_AND_EXTREME_RANKS_PROOF.md)
 - [Width-four proof with one two across the outputs](ONE_TWO_PROOF.md)
 - [Lean 4 extreme-rank factor and trace identities](ExtremeRankFactor.lean) 🟡
+- [Lean 4 finite width-three coefficient support](WidthThreeSupport.lean) 🟡
 - [Lean 4 two-column binomial cancellation](TwoColumnIdentity.lean) (`leanprover/lean4:v4.36.0`, zero `sorry`, `Init` only) 🟡
 - [Exact integer matrix verifier](stanley_verify.py)
 - [Width-two exact verifier](verify_two_column.py)
@@ -32,6 +33,7 @@ Run:
 ```bash
 lean TwoColumnIdentity.lean
 lean ExtremeRankFactor.lean
+lean WidthThreeSupport.lean
 python3 stanley_verify.py --degree 8
 python3 verify_two_column.py
 python3 verify_hooks.py

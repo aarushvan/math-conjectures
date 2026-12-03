@@ -16,4 +16,6 @@ Using [verify_a377090.c](verify_a377090.c), we cross-checked all 40 listed OEIS 
 - **Peak ratio vs. $2\ln(n+2)$ in $1 \le n \le 10^7$:** `1.309077` at $n = 2{,}010{,}806$, where $a(2{,}010{,}806) = -1{,}005{,}441$, $|d(n)| = 38.0$, and $2\ln(2{,}010{,}808) \approx 29.028094$ (equivalently $|d(n)|/\ln(n+2) \approx 2.618153$).
 - **Largest absolute deviation in $1 \le n \le 10^7$:** $|d(n)| = 39.0$ at $n = 4{,}652{,}436$ ($a(4{,}652{,}436) = 2{,}326{,}179$, vs. $2\ln(n+2) \approx 30.706154$).
 
+For an exact comparison at the C-computed witness, let \(P_0=1\) and \(P_{j+1}=(j+1)P_j+13^{j+1}\). Then \(P_j/j!=\sum_{i=0}^j13^i/i!\). [HaslerLogCertificate.lean](HaslerLogCertificate.lean) checks \(370315\cdot17!<P_{17}\) and \(4\cdot13<2\cdot185183-370313\) by integer computation in the kernel. Positivity of the remaining exponential series terms gives \(370315<\exp(13)\), hence \(2\ln(370315)<26<26.5\). The real exponential argument is given here and the greedy sequence value is computed by the C verifier. The counterexample settles the proposed explicit bound. The separate asymptotic \(O(\log n)\) question remains open here.
+
 *(Note: N. J. A. Sloane's separate conjecture on A377090, that every integer eventually appears in the sequence, remains open.)*

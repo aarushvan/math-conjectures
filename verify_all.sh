@@ -8,14 +8,18 @@ export PYTHONDONTWRITEBYTECODE=1
 LEAN_FILES=(
   01-dihedral-shuffle-squares/DihedralShuffleDisproof.lean
   02-oeis-a382427-a381717/WisemanA382427.lean
+  03-oeis-a377090/HaslerLogCertificate.lean
   04-oeis-a384890/WisemanA384890.lean
   05-mo476077-johnston/JohnstonEsymmM345.lean
+  05-mo476077-johnston/JohnstonM3LowerBound.lean
   06-berlow-stack-sorting/BerlowStackSorting.lean
   07-oeis-a384350/WisemanA384350.lean
   08-oeis-a383093/WisemanA383093.lean
   09-shuffle-antisquares/ShuffleAntiSquares.lean
+  10-berlow-stack-sorting-132-213/BerlowMaxStart.lean
   11-mo475478-stanley-bivariate/TwoColumnIdentity.lean
   11-mo475478-stanley-bivariate/ExtremeRankFactor.lean
+  11-mo475478-stanley-bivariate/WidthThreeSupport.lean
   12-mo507835-phan-lattice/PhanFiniteBlocks.lean
 )
 
@@ -70,7 +74,7 @@ python3 06-berlow-stack-sorting/verify_berlow.py
 python3 07-oeis-a384350/verify_a384350.py
 python3 08-oeis-a383093/verify_a383093.py
 python3 09-shuffle-antisquares/verify_antisquares.py
-python3 10-berlow-stack-sorting-132-213/verify_berlow_132_213.py --through-12
+python3 10-berlow-stack-sorting-132-213/verify_berlow_132_213.py --through 13
 python3 11-mo475478-stanley-bivariate/stanley_verify.py --degree 8
 python3 11-mo475478-stanley-bivariate/verify_two_column.py
 python3 11-mo475478-stanley-bivariate/verify_hooks.py

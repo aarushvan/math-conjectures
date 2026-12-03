@@ -215,11 +215,13 @@ def verify(n):
 if __name__ == "__main__":
     assert __debug__, "Run without -O to enable the checks"
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--through-12", action="store_true",
-                        help="also exhaust the reduced state spaces for sizes 8 to 12")
+    limits = parser.add_mutually_exclusive_group()
+    limits.add_argument("--through", type=int, choices=range(7, 14), default=7,
+                        help="maximum size for exhaustive verification")
+    limits.add_argument("--through-12", dest="through", action="store_const", const=12,
+                        help="alias for --through 12")
     options = parser.parse_args()
     maxima = [verify(n) for n in range(1, 8)]
     assert maxima == [0, 0, 3, 4, 7, 7, 12]
-    if options.through_12:
-        for size in range(8, 13):
-            verify_reduction(size)
+    for size in range(8, options.through + 1):
+        verify_reduction(size)

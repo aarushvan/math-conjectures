@@ -1,20 +1,20 @@
-import runpy
-from pathlib import Path
 #!/usr/bin/env python3
-"""Exact width-four boundary and single-four formulas, and a finite sign scan."""
+"""Exact width-four boundary and maximal-part formulas, and a finite sign scan."""
 
 import argparse
+import runpy
 from collections import Counter
 from functools import cache
 from itertools import product
 from math import comb, prod
+from pathlib import Path
 
 from audit_edges import marker_coefficients
 
 
-
 def load_oracle():
     return runpy.run_path(str(Path(__file__).resolve().with_name("stanley_verify.py")))
+
 
 def lower_largest(shape, count):
     return tuple(sorted(filter(None, (*(p - 1 for p in shape[:count]), *shape[count:])),
@@ -53,17 +53,30 @@ def top_boundary(lam, alpha, beta):
                for mu, mult in expanded)
 
 
-@cache
-def single_four(alpha, beta):
-    first = Counter()
-    for (left, lmult), (right, rmult) in product(
-            lowerings(alpha, 1).items(), lowerings(beta, 1).items()):
-        for shape, value in marker_coefficients(3, left, right).items():
-            first[shape] += lmult * rmult * value
-    for shape, value in marker_coefficients(3, alpha, beta).items():
-        for lowered, mult in lowerings(shape, 1).items():
-            first[lowered] -= value * mult
-    return first
+def maximal_layers(alpha, beta, tops):
+    """Recover coefficients with up to tops fours using only width-three products."""
+    result = {}
+    for layer in range(max(alpha.count(4), beta.count(4)), tops + 1):
+        residual = Counter()
+        left = lowerings(alpha, layer)
+        right = lowerings(beta, layer)
+        for (a, amult), (b, bmult) in product(left.items(), right.items()):
+            if 4 in a or 4 in b:
+                continue
+            for tail, coefficient in marker_coefficients(3, a, b).items():
+                residual[tail] += amult * bmult * coefficient
+        for previous, coefficients in result.items():
+            for tail, coefficient in coefficients.items():
+                for lowered, count in lowerings(tail, layer - previous).items():
+                    restored = (3,) * previous + lowered
+                    residual[restored] -= coefficient * count
+        current = {}
+        for shape, coefficient in residual.items():
+            if coefficient:
+                assert shape[:layer] == (3,) * layer, (layer, shape, coefficient)
+                current[shape[layer:]] = coefficient
+        result[layer] = current
+    return result
 
 
 def verify(max_degree):
@@ -72,7 +85,14 @@ def verify(max_degree):
     for d in range(1, max_degree + 1):
         shapes = list(oracle["partitions"](d, 4))
         _, columns, inverse = oracle["basis_change"](shapes)
+
+        @cache
+        def recover(a, b, tops):
+            return maximal_layers(shapes[a], shapes[b], tops)
+
         for i, lam in enumerate(shapes):
+            tops = lam.count(4)
+            tail = lam[tops:]
             allowed = [oracle["dominates"](lam, mu) for mu in shapes]
             coefficients = Counter()
             for j, weight in inverse[i].items():
@@ -86,9 +106,20 @@ def verify(max_degree):
                     totals["ordered classes"] += 1
                     if value == 0:
                         totals["dominance zeros"] += 1
-                    if lam.count(4) == 1 and 4 not in alpha and 4 not in beta:
-                        assert value == single_four(alpha, beta)[lower_largest(lam, 1)]
+                    if tops == 1 and 4 not in alpha and 4 not in beta:
+                        left, right = sorted((a, b))
+                        assert value == recover(left, right, 1)[1].get(tail, 0)
                         totals["single-four identities"] += 1
+                    if tops >= 2:
+                        left, right = sorted((a, b))
+                        layers = recover(left, right, d // 4)
+                        assert value == layers.get(tops, {}).get(tail, 0)
+                        totals["multiple-four identities"] += 1
+                        if (len(lam) < min(len(alpha), len(beta))
+                                and tops > max(alpha.count(4), beta.count(4))
+                                and alpha.count(2) + beta.count(2) >= 2
+                                and value):
+                            totals["multiple-four interior positives"] += 1
                     if not (value and lam[0] == 4):
                         continue
                     assert value > 0
@@ -104,6 +135,7 @@ def verify(max_degree):
                         r = max(len(alpha), len(beta))
                         assert value == top_boundary(*(reverse(mu, r) for mu in (lam, alpha, beta)))
                         totals["length boundary identities"] += 1
+        recover.cache_clear()
     print(dict(totals))
 
 

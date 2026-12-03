@@ -149,3 +149,5 @@ Reinserting $y^*_i = 1$, every minimizer $y^*$ is a permutation of $(1^{m-1}, 0^
 ## Companion Zero-Calculus Algebraic Certificates ($m = 3, 4, 5$)
 
 For $m = 3, 4, 5$, elementary nonnegativity of the quadratic-weighted sums $S_{2,r} := \sum_{i=1}^n y_i^2 (1 - y_i)^r \ge 0$ ($r \ge 0$, valid for all real $y_i \le 1$, including negative entries) yields pure polynomial-ring certificates verified over $\mathbb{Z}[e_2, \dots, e_m]$ in [`JohnstonEsymmM345.lean`](JohnstonEsymmM345.lean) and over $\mathbb{Q}$ in [`verify_identities_m345.py`](python/verify_identities_m345.py).
+
+For the rescaled case $m=3$, $k=2$, [JohnstonM3LowerBound.lean](JohnstonM3LowerBound.lean) works directly with finite lists of rational numbers. It proves the weighted-square identity by induction on the list, proves $\sum_i y_i^2(1-y_i)\ge0$ when $y_i\le1$, and derives $e_2(y)\ge1$ from $e_1(y)=2$ and $e_3(y)\ge0$ in `JohnstonM3.e2_lower_bound`.
