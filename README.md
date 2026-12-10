@@ -22,8 +22,11 @@ Authored by **Aarush Vankadari (`@aarushvan`)** and **Neon**.
 | **7.** | [Disjoint strict-partition families](07-oeis-a384350/) | [OEIS A384350](https://oeis.org/A384350) | Proved (all $n$) | ✅ |
 | **8.** | [Common-sum block partitions Möbius identity](08-oeis-a383093/) | [OEIS A383093](https://oeis.org/A383093) / [A323774](https://oeis.org/A323774) | Proved (all $n \ge 1$) | ✅ |
 | **9.** | [Binary shuffle anti-squares](09-shuffle-antisquares/) | [arXiv:2308.13882v2](https://arxiv.org/abs/2308.13882v2), Conj. 1 | Proved (all $n \ge 12$) | ✅ |
+| **13.** | [Maximum-diagonal matchings on the $2n \times 2n$ diagonal grid](13-oeis-a403080-diagonal-grid/) | [OEIS A403080](https://oeis.org/A403080) | Proved (all $n \ge 1$) | ⬜ |
+| **14.** | [Minimally-sorted and $t$-stack-sortable permutations under $s_{123, 132}$](14-zhang-123-132-stack-sorting/) | [arXiv:2405.01854](https://arxiv.org/abs/2405.01854), Conj. 4.3, 4.4, 4.5 | Conj. 4.4 proved (all $n \ge 1$); Conj. 4.3 proved ($n \ge 5$, counterexamples at $n = 3, 4$); Conj. 4.5 index shift disproved and intended $n+2$ vs $n$ form proved (all $t \ge 1, n \ge 2t+1$) | ⬜ |
+| **15.** | [Minimum nonzero terms in $1 - \prod_{uv}(1 - x_u x_v)$ over connected graphs](15-oeis-a402716-graph-polynomial/) | [OEIS A402716](https://oeis.org/A402716) | Proved (all $n \ge 1$) | ⬜ |
 
-Numbers (`1.` to `9.` and `10.` to `12.`) are sequential catalogue indices matching repository directory order (`01-` to `12-`), not importance rankings.
+Numbers (`1.` to `16.`) are sequential catalogue indices matching repository directory order (`01-` to `16-`), not importance rankings.
 
 - ✅ Fully Lean-verified (end-to-end theorem proved in zero-dependency Lean `v4.36.0` core; zero `sorry`, zero custom axioms).
 - 🟡 Partially Lean-verified (core lemma or algebraic case formalized in Lean `v4.36.0` core, with the further scope in the linked proof and verifiers).
@@ -36,11 +39,12 @@ Numbers (`1.` to `9.` and `10.` to `12.`) are sequential catalogue indices match
 | **10.** | [Periodic points of `{132, 213}`-avoiding stack sorting](10-berlow-stack-sorting-132-213/) | [arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1 | First-return reduction and exclusion of nonmonotone least periods $1$ to $3$ for all $n$. Exact exhaustion through $n = 13$. Lean checks the largest-first decomposition. Open for $n \ge 14$, least period $\ge 4$ | 🟡 |
 | **11.** | [Stanley bivariate monomial positivity](11-mo475478-stanley-bivariate/) | [MathOverflow #475478](https://mathoverflow.net/questions/475478) / [arXiv:2511.08969](https://arxiv.org/html/2511.08969#S5), Conj. 5.2 | Dominance vanishing, principal slice, **all width $\le 3$ $(3^T, 2^A, 1^B)$**, all hooks $(a, 1^k)$, arbitrary-width extreme ranks $\{1, n-1, n\}$, and [width-4 at-most-one-two and boundary slices](11-mo475478-stanley-bivariate/ONE_TWO_PROOF.md) proved in every degree. The [maximal-part layer recurrence](11-mo475478-stanley-bivariate/WIDTH_FOUR_AND_EXTREME_RANKS_PROOF.md#6-all-maximal-part-layers-from-products-in-one-fewer-marker) gives exact signed formulas for every width-four coefficient. Lean checks the [finite width-three Bessel support reduction](11-mo475478-stanley-bivariate/WidthThreeSupport.lean). General width-four interior positivity remains open | 🟡 |
 | **12.** | [Phan three-layer lattice C₄-free density](12-mo507835-phan-lattice/) | [MathOverflow #507835](https://mathoverflow.net/questions/507835) | Stronger bound holds for $n = 2, 3, 4$ and is [false for $n=5$](12-mo507835-phan-lattice/N5_COUNTEREXAMPLE.md) by a density-$29/40$ construction. The $n=5$ maximum asymptotic density is at most $11/15$. [Lean](12-mo507835-phan-lattice/PhanFiniteBlocks.lean) checks the residues and finite blocks | 🟡 |
+| **16.** | [Clifford-Stanley $R - D$ transition-matrix nullity vs OEIS A129528](16-mo325899-clifford-stanley/) | [MathOverflow #325899](https://mathoverflow.net/questions/325899) / [OEIS A129528](https://oeis.org/A129528) | Exact equality $d(n) = \mathrm{A129528}(n)$ proved computationally over $\mathbb{Q}$ through $n = 30$; proved upper bound $d(n) \le \mathrm{A129528}(n)$ through $n = 38$; normal-form reduction to the derivation $D(C) = C^2 + C^3$ and bigraded MacMahon $q$-Catalan degeneration $D_0(C) = C^2$ (checked layer-by-layer through $n = 26$) | ⬜ |
 
 ## Layout
 
-- `01-.../` to `09-.../`: complete proofs and counterexamples (`PROOF.md` or `DISPROOF.md`, `.lean` formalizations, and `.py` / `.c` / `.cpp` verifiers).
-- `10-.../` to `12-.../`: verified partial theorems, structural reductions, and computational searches (`PARTIAL_PROOF.md` or `NOTES.md`, verifiers, and GPU notebook).
+- `01-.../` to `09-.../`, `13-.../` to `15-.../`: complete proofs and counterexamples (`PROOF.md` or `DISPROOF.md`, `.lean` formalizations where present, and `.py` / `.c` / `.cpp` verifiers).
+- `10-.../` to `12-.../`, `16-.../`: verified partial theorems, structural reductions, and computational searches (`PARTIAL_PROOF.md` or `NOTES.md`, verifiers, and GPU notebook).
 - `docs/`: [verification guide](docs/verification.md), [Lean verification status](docs/lean-status.md), and [statement faithfulness audit](docs/STATEMENT_AUDIT.md).
 - `verify_all.sh` and `lean-toolchain`: pinned `leanprover/lean4:v4.36.0` and one-command full verification runner.
 
@@ -48,7 +52,7 @@ Numbers (`1.` to `9.` and `10.` to `12.`) are sequential catalogue indices match
 
 ```mermaid
 flowchart LR
-    Src["Conjecture Source (arXiv / OEIS / MathOverflow)"] --> Track["Track Directory (01-12)"]
+    Src["Conjecture Source (arXiv / OEIS / MathOverflow)"] --> Track["Track Directory (01-16)"]
     Track --> Lean["Lean 4 v4.36.0 Core (0 sorry, 0 custom axioms)"]
     Track --> Exact["Exact Verifiers (Python / C / C++20)"]
     Lean --> CI["verify_all.sh + GitHub Actions CI"]

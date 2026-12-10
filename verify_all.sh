@@ -64,7 +64,7 @@ for f in "${LEAN_FILES[@]}"; do
 done
 echo "All ${#LEAN_FILES[@]} Lean 4 files kernel-checked cleanly."
 
-echo "=== 4. Running Python verifiers across Tracks 01..12 ==="
+echo "=== 4. Running Python verifiers across Tracks 01..16 ==="
 python3 01-dihedral-shuffle-squares/verify_dihedral.py
 python3 02-oeis-a382427-a381717/verify_a382427.py
 python3 04-oeis-a384890/verify_a384890.py
@@ -87,6 +87,10 @@ python3 11-mo475478-stanley-bivariate/cone_certificate.py
 python3 11-mo475478-stanley-bivariate/cone_certificate.py --one-two
 python3 12-mo507835-phan-lattice/phan_periodic.py --dimensions 2 3 4 --periods 3 4 6 --steps 6000 --restarts 3
 python3 12-mo507835-phan-lattice/verify_phan_n5.py
+python3 13-oeis-a403080-diagonal-grid/verify_a403080.py
+python3 14-zhang-123-132-stack-sorting/verify_zhang_123_132.py
+python3 15-oeis-a402716-graph-polynomial/verify_a402716.py
+python3 16-mo325899-clifford-stanley/verify_mo325899.py --quick
 
 echo "=== 5. Compiling and running C / C++ verifiers ==="
 BUILD_DIR="$(mktemp -d)"

@@ -70,9 +70,27 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
   reduces across all $2n$ cyclic shifts to `12` symbolic cut templates and `568` linear flow systems over $(t = n - 12, x_j, y_j) \ge 0$, every single one certified infeasible for all $t \ge 0$ by an exact integer Farkas dual in $\{-1, 0, 1\}^{11}$. Both the cyclic shift reduction and all `568` Farkas certificates are kernel-checked end-to-end in Lean 4 (`grytczuk_conjecture_1_true`).
 - **Package:** [`09-shuffle-antisquares/`](09-shuffle-antisquares/) (`PROOF.md`, `ShuffleAntiSquares.lean`, `verify_antisquares.py`).
 
+### 13. Maximum-diagonal matchings on the $2n \times 2n$ diagonal grid ⬜
+- **Source:** Dawid Ryłko, [OEIS A403080](https://oeis.org/A403080) (December 2026).
+- **Verdict:** True for all $n \ge 1$.
+- **Result:** Diagonal-parity counting forces every maximum-diagonal matching ($2n(n-1)$ diagonal edges, $2n$ grid edges) to use exactly one grid edge per odd diagonal and factorize into $n$ independent odd-diagonal pairs meeting on active even diagonals $e = -(2n-2) + 4r$. Each active even diagonal of length $2k$ contributes $2 \binom{k+1}{2} = k(k+1)$ via the Unique Allowed Neighbor Lemma, multiplying to $(n!)^2$ for even $n$ and $(n-1)!(n+1)!$ for odd $n$.
+- **Package:** [`13-oeis-a403080-diagonal-grid/`](13-oeis-a403080-diagonal-grid/) (`PROOF.md`, `verify_a403080.py`).
+
+### 14. Minimally-sorted and $t$-stack-sortable permutations under $s_{123, 132}$ ⬜
+- **Source:** Owen Zhang, *The Order of the (123, 132)-Avoiding Stack Sort* ([arXiv:2405.01854](https://arxiv.org/abs/2405.01854)), Conjectures 4.3, 4.4, and 4.5.
+- **Verdict:** All three conjectures resolved across all $n$.
+- **Result:** Replacing all elements $> m$ by $\infty$ gives a strict semiconjugacy $\Phi_m \circ s_{123,132} = \bar{s} \circ \Phi_m$ (Theorem 1), factoring out $(n-k)!$ on large elements. Combining Suffix Commutation and One-Step Backward Locking proves the bijection $w \mapsto w^{+1} \cdot (1, \infty)$ between $\overline{\mathrm{Sort}}_{t, n}$ and $\overline{\mathrm{Sort}}_{t, n+2}$ for all $t \ge 1, n \ge 2t+1$ (disproving the literal $n$ vs $n-2$ index shift of Conjecture 4.5 and proving the intended $n+2$ vs $n$ formula). Early-$m$ Rigidity (Theorem 5), Backward Suffix Propagation, and Suffix Inflation Commutation prove Conjecture 4.3 for all $n \ge 5$ (noting literal counterexamples at $n = 3, 4$) and Conjecture 4.4 ($|\mathfrak{M}_{2n}| = (n+1)|\mathfrak{M}_{2n-1}|$) for all $n \ge 1$.
+- **Package:** [`14-zhang-123-132-stack-sorting/`](14-zhang-123-132-stack-sorting/) (`PROOF.md`, `verify_zhang_123_132.py`).
+
+### 15. Minimum nonzero terms in $1 - \prod_{uv}(1 - x_u x_v)$ over connected graphs ⬜
+- **Source:** Paweł Kwaczyński, [OEIS A402716](https://oeis.org/A402716) (November 2026).
+- **Verdict:** True for all $n \ge 1$.
+- **Result:** Converting every vertex outside a minimum connected dominating set $C$ to a single pendant leaf never increases $F(G) = 1 + f(G)$, forcing every non-cut core vertex to have at least one leaf. Fully whiskered cores are bounded via maximal independent sets and clique exchange (with 10 finite cases up to core order 7 checked exhaustively), while cut vertices with no pendant leaf are closed via branch-product supermultiplicativity $A(p)A(q) \ge A(p+q+1)$, $K_2$-branch refinements, and 3 small two-branch enumerations. Direct polynomial expansion and Möbius inversion agree on every coefficient of the optimal witnesses through $n = 20$.
+- **Package:** [`15-oeis-a402716-graph-polynomial/`](15-oeis-a402716-graph-polynomial/) (`PROOF.md`, `verify_a402716.py`, `search_a402716.cpp`).
+
 ---
 
-## Further results and reductions (`10` to `12`)
+## Further results and reductions (`10` to `12`, `16`)
 
 ### 10. Periodic points of `{132, 213}`-avoiding stack sorting 🟡
 - **Source:** K. Berlow ([arXiv:2008.01164v2](https://arxiv.org/abs/2008.01164), Conj. 5.1) / O. Zhang ([arXiv:2405.01854](https://arxiv.org/abs/2405.01854), Conj. 4.2); conjugate to $\{231, 312\}$.
@@ -92,6 +110,12 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 - **Verified scope** The universal $3/4$ counting bound proves the stronger proposed upper bound for $n = 2, 3, 4$. A parity pattern is optimal at $n=4$. At $n=5$, an eight-residue construction in the original finite boxes gives limiting density $29/40$, disproving the stronger bound, and wedge counting gives an upper bound of $11/15$. The exact maximum in dimension five remains open. [Proof and finite-box transfer](12-mo507835-phan-lattice/N5_COUNTEREXAMPLE.md).
 - **Lean and Python** [`PhanFiniteBlocks.lean`](12-mo507835-phan-lattice/PhanFiniteBlocks.lean) checks the residue shift, square certificate, block decomposition and counts, density comparison, and local wedge inequality. [`verify_phan_n5.py`](12-mo507835-phan-lattice/verify_phan_n5.py) independently checks the full coordinate torus.
 
+### 16. Clifford-Stanley $R - D$ transition-matrix nullity vs OEIS A129528 ⬜
+
+- **Source** [MathOverflow #325899](https://mathoverflow.net/questions/325899) / P. Clifford and R. Stanley (2004) / [OEIS A129528](https://oeis.org/A129528).
+- **Verified scope** Exact equality $d(n) = \dim \ker(R - D) = \mathrm{A129528}(n)$ over $\mathbb{Q}$ for all $n \le 30$ (directly from $R - D$ for $n \le 25$, and via the proved equivalent sparse derivation $D(C) = C^2 + C^3$ for $n \le 30$). Proved upper bound $d(n) \le \mathrm{A129528}(n)$ for all $n \le 38$ via degeneration to $D_0(C) = C^2$ and mod-$p$ rank bounds. Exact bigraded layer agreement $\dim \ker(D_0|_{A_{n,\ell}}) = [q^{n-\ell}]\,\mathrm{Cat}_\ell(q)$ for $n \le 26$, explicit Hankel determinant constants, and an equivalent divided-difference model. Full all-$n$ equality remains open (reduced to Conjectures A and B in [`NOTES.md`](16-mo325899-clifford-stanley/NOTES.md)).
+- **Package:** [`16-mo325899-clifford-stanley/`](16-mo325899-clifford-stanley/) (`NOTES.md`, `verify_mo325899.py`).
+
 ---
 
 ## Precise scope
@@ -99,14 +123,15 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 - Track `05`: Lean 4 checks pure polynomial-ring certificates for $m = 3, 4, 5$; arbitrary $2 \le m \le n$ is proved by mathematical induction in [`05-mo476077-johnston/PROOF.md`](05-mo476077-johnston/PROOF.md).
 - Track `06`: Lean 4 formally proves exact equivalence with literal `{213, 231}`-avoidance (`s213_231_literal_eq`), the $3n - 7$ convergence bound (`berlow_convergence_3n_minus_7`, $n \ge 3$), and full periodic-point classification (`berlow_conjecture_5_1_213_231`, $n \ge 1$) for $T = \{213, 231\}$.
 - Track `10` covers $T = \{132, 213\}$ / $\{231, 312\}$; least period $\ge 4$ for $n \ge 14$ remains open.
-- Tracks `11` and `12` explicitly state their settled cases and open gaps inside their `NOTES.md` files.
+- Tracks `11`, `12`, and `16` explicitly state their settled cases and open gaps inside their `NOTES.md` files.
 
 ## Primary sources
 
 - J. Grytczuk, B. Pawlik, M. Pleszczynski, *Variations on shuffle squares*, https://arxiv.org/abs/2308.13882v2 (Tracks `01`, `09`)
 - N. Johnston, MathOverflow #476077, https://mathoverflow.net/questions/476077/bounding-elementary-symmetric-polynomials-away-from-zero (Track `05`)
 - K. Berlow, *Restricted stacks as functions*, https://arxiv.org/abs/2008.01164 (Tracks `06`, `10`)
-- O. Zhang, *The Order of the (123, 132)-Avoiding Stack Sort*, https://arxiv.org/abs/2405.01854 (Tracks `06`, `10`)
+- O. Zhang, *The Order of the (123, 132)-Avoiding Stack Sort*, https://arxiv.org/abs/2405.01854 (Tracks `06`, `10`, `14`)
 - R. P. Stanley, MathOverflow #475478, https://mathoverflow.net/questions/475478 & https://arxiv.org/html/2511.08969#S5 (Track `11`)
 - V. Phan, MathOverflow #507835, https://mathoverflow.net/questions/507835 (Track `12`)
-- OEIS sequences [A382427](https://oeis.org/A382427), [A381717](https://oeis.org/A381717), [A377090](https://oeis.org/A377090), [A384890](https://oeis.org/A384890), [A384350](https://oeis.org/A384350), [A383093](https://oeis.org/A383093), [A323774](https://oeis.org/A323774) (Tracks `02`, `03`, `04`, `07`, `08`)
+- P. Clifford and R. Stanley / MathOverflow #325899, https://mathoverflow.net/questions/325899 (Track `16`)
+- OEIS sequences [A382427](https://oeis.org/A382427), [A381717](https://oeis.org/A381717), [A377090](https://oeis.org/A377090), [A384890](https://oeis.org/A384890), [A384350](https://oeis.org/A384350), [A383093](https://oeis.org/A383093), [A323774](https://oeis.org/A323774), [A403080](https://oeis.org/A403080), [A402716](https://oeis.org/A402716), [A129528](https://oeis.org/A129528) (Tracks `02`, `03`, `04`, `07`, `08`, `13`, `15`, `16`)
