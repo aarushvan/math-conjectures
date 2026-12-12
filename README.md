@@ -22,7 +22,7 @@ Authored by **Aarush Vankadari (`@aarushvan`)** and **Neon**.
 | **7.** | [Disjoint strict-partition families](07-oeis-a384350/) | [OEIS A384350](https://oeis.org/A384350) | Proved (all $n$) | ✅ |
 | **8.** | [Common-sum block partitions Möbius identity](08-oeis-a383093/) | [OEIS A383093](https://oeis.org/A383093) / [A323774](https://oeis.org/A323774) | Proved (all $n \ge 1$) | ✅ |
 | **9.** | [Binary shuffle anti-squares](09-shuffle-antisquares/) | [arXiv:2308.13882v2](https://arxiv.org/abs/2308.13882v2), Conj. 1 | Proved (all $n \ge 12$) | ✅ |
-| **13.** | [Maximum-diagonal matchings on the $2n \times 2n$ diagonal grid](13-oeis-a403080-diagonal-grid/) | [OEIS A403080](https://oeis.org/A403080) | Proved (all $n \ge 1$) | ⬜ |
+| **13.** | [Maximum-diagonal matchings on the $2n \times 2n$ diagonal grid](13-oeis-a403080-diagonal-grid/) | [OEIS A403080](https://oeis.org/A403080) | Proved for all $n \ge 1$, with the [penultimate entry](13-oeis-a403080-diagonal-grid/PENULTIMATE.md) for $n \ge 2$ | ✅ |
 | **14.** | [Minimally-sorted and $t$-stack-sortable permutations under $s_{123, 132}$](14-zhang-123-132-stack-sorting/) | [arXiv:2405.01854](https://arxiv.org/abs/2405.01854), Conj. 4.3, 4.4, 4.5 | Conj. 4.4 proved (all $n \ge 1$); Conj. 4.3 proved ($n \ge 5$, counterexamples at $n = 3, 4$); Conj. 4.5 index shift disproved and intended $n+2$ vs $n$ form proved (all $t \ge 1, n \ge 2t+1$) | ⬜ |
 | **15.** | [Minimum nonzero terms in $1 - \prod_{uv}(1 - x_u x_v)$ over connected graphs](15-oeis-a402716-graph-polynomial/) | [OEIS A402716](https://oeis.org/A402716) | Proved (all $n \ge 1$) | ⬜ |
 

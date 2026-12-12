@@ -21,6 +21,7 @@ LEAN_FILES=(
   11-mo475478-stanley-bivariate/ExtremeRankFactor.lean
   11-mo475478-stanley-bivariate/WidthThreeSupport.lean
   12-mo507835-phan-lattice/PhanFiniteBlocks.lean
+  13-oeis-a403080-diagonal-grid/DiagonalGrid.lean
 )
 
 echo "=== 1. Checking Lean 4 files for sorry/admit/unsafe/custom axioms ==="
@@ -88,6 +89,7 @@ python3 11-mo475478-stanley-bivariate/cone_certificate.py --one-two
 python3 12-mo507835-phan-lattice/phan_periodic.py --dimensions 2 3 4 --periods 3 4 6 --steps 6000 --restarts 3
 python3 12-mo507835-phan-lattice/verify_phan_n5.py
 python3 13-oeis-a403080-diagonal-grid/verify_a403080.py
+python3 13-oeis-a403080-diagonal-grid/verify_counts.py
 python3 14-zhang-123-132-stack-sorting/verify_zhang_123_132.py
 python3 15-oeis-a402716-graph-polynomial/verify_a402716.py
 python3 16-mo325899-clifford-stanley/verify_mo325899.py --quick

@@ -80,3 +80,19 @@ In formal verification, a compiling proof only matters if the Lean 4 theorem sta
   - **Shuffle square:** `IsShuffleSplit w u v` partitions `w` bit-by-bit (`left` / `right` constructors) into two disjoint subsequences `u` and `v`; `IsShuffleSquare w` asserts `∃ u, IsShuffleSplit w u u`.
   - **Cyclic rotation & shuffle anti-square:** `rotate w s = w.drop s ++ w.take s`; `IsShuffleAntiSquare w` asserts `∀ s < w.length, ¬ IsShuffleSquare (rotate w s)`, covering every cyclic shift `0 ≤ s < 2n`.
 - **Verified conclusion:** `grytczuk_conjecture_1_true` universally proves length, even binary counts, and `IsShuffleAntiSquare (W (n - 12))` for every `n ≥ 12`, checking all `12` cyclic cut templates and all `568` integer Farkas dual certificates (`t0_ok`..`t11_ok`) inside the Lean 4 kernel.
+
+---
+
+## Track 13. Diagonal grid matchings
+
+Dawid Ryłko's [OEIS A403080](https://oeis.org/A403080) defines $T(n,k)$ by counting perfect matchings of a $2n\times 2n$ grid with exactly $2k$ diagonal edges. The [track README](../13-oeis-a403080-diagonal-grid/README.md) quotes the conjecture. The [original proof](../13-oeis-a403080-diagonal-grid/PROOF.md) gives the last entry. The [extension](../13-oeis-a403080-diagonal-grid/PENULTIMATE.md) treats prescribed marks and the preceding entry.
+
+All names below belong to the `A403080` namespace in [`DiagonalGrid.lean`](../13-oeis-a403080-diagonal-grid/DiagonalGrid.lean).
+
+- **Vertices and edges.** Shift the coordinates in the original proof by one so that rows and columns run from $1$ to $2n$. The vertex $(u,v)$ has line number $d=2n+v-u$ and position $t=\min(u,v)$. Theorems `vertex_inverse` and `line_inverse` give both directions. Theorems `across_iff` and `along_iff` identify the horizontal and vertical edges between neighboring lines and the down-right edges within each line.
+- **Perfect matchings.** `Board n` stores each edge once, oriented by increasing line number or increasing position and sorted by its start. At each position, `ExactTiles` adds the multiplicities of incident grid edges, diagonal starts and diagonal ends. The sum must be one inside the board and zero outside. `Counts` requires an exhaustive list without duplicates. `Entry n k c` applies it directly to boards with `diagonalCount = 2*k`.
+- **Maximum.** `Board.maximum_bound` and `maximum_attained` prove that the largest possible diagonal count is $2n(n-1)$. Theorem `maximum` gives $M_n=(n!)^2$ for even $n$ and $(n-1)!(n+1)!$ for odd $n$, written as one product using $n\bmod 2$.
+- **Prescribed marks.** Index $0\le i<2n$ selects line $2i+1$ of length $2r-1$, where $r=\min(i+1,2n-i)$. The predicate `Admissible` requires strictly increasing, in-range positions with the parity of their one-based indices. `Board.PrescribedMarks` fixes exactly these positions and requires one mark on every other odd line. For $2h+1$ positions, `uniform_exact` proves $rc=4^h M_n$ for the count $c$.
+- **Penultimate entry.** `Board.diagonalCount_even` rules out the intermediate level. For $n\ge 2$, `penultimate_attained` and `penultimate` give existence and the exact count at $k=n(n-1)-1$. Theorem `penultimate_exact` proves $9c=2n(n-1)(2n+5)M_n$ before division.
+
+The proofs of `maximum_corresponds` and `prescribed_corresponds` construct boards from local choices and recover those choices from their edges. Theorem `penultimate_corresponds` identifies the unique three-mark line, ensuring that summing over prescriptions counts each board once.
