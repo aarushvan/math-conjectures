@@ -1,11 +1,10 @@
 # MO 325899: dim ker(R - D) versus OEIS A129528
 
-Status: **partial resolution**. The coincidence is confirmed by exact
-computation well past n = 14 (no divergence through n = 30), one inequality
-is reduced to a clean conjecture about a single quadratic derivation, and
-several structural theorems are proved. A complete proof that
-d(n) = A129528(n) for all n is **not** obtained. Every statement below is
-labelled **Proved**, **Computed (exact)**, or **Conjecture**.
+Status: **partial resolution**. The [new proof](PROOF.md) establishes the
+upper bound in every degree and proves the q-Catalan formula formerly
+called Conjecture A. It also gives a range of automatic lifts, an exact
+test of the residual rank, and asymptotic bounds. Conjecture B remains
+open. The computations below describe the original checks through 30.
 
 Notation. Λ^n is the degree-n part of the ring of symmetric functions over Q.
 R is defined by p_λ = Σ_μ R_{λμ} m_μ, D = diag(R), d(n) = dim ker(R - D).
@@ -71,10 +70,9 @@ values.
   (ii) Hanna's generating function Σ_m x^m Π_{k=2}^m (1 - x^{m+k})/(1 - x^k);
   (iii) the 52 DATA terms of the OEIS entry.
 
-**Verdict on the coincidence.** d(n) = A129528(n) for every n ≤ 30, and
-d(n) ≤ A129528(n) for every n ≤ 38 (Corollary 7). There is **no divergence
-at n ≥ 15** in the range checked. The agreement also holds in a finer bigraded
-sense (Section 4), which makes an accidental coincidence very unlikely.
+The original direct and normal-form computations agree with A129528 in
+their respective ranges. See the [updated results](README.md) for the
+larger exact computation using the truncated matrix.
 
 ---------------------------------------------------------------------------
 
@@ -219,7 +217,7 @@ So in this range D_0 has exactly as many constants of length ℓ as there are
 Dyck paths of semilength ℓ with peak-abscissa sum n. With the mod-p upper
 bound this extends to totals through n = 38.
 
-**Conjecture A (q-Catalan Hilbert series).** The algebra of constants of
+**Theorem A (formerly Conjecture A, [proof](PROOF.md)).** The algebra of constants of
 D_0(C) = C² on Q[c_1, c_2, ...] has bigraded Hilbert series
 
     Σ_{n,ℓ} k(n,ℓ) q^n x^ℓ = Σ_{ℓ≥0} x^ℓ q^ℓ Cat_ℓ(q).
@@ -227,8 +225,8 @@ D_0(C) = C² on Q[c_1, c_2, ...] has bigraded Hilbert series
 **Conjecture B (no jump).** d(n) = d_0(n) for all n. In other words, every
 D_0-constant lifts to a constant of D_0 + D_1.
 
-Conjectures A and B together imply d(n) = A129528(n) for all n. Conjecture A
-alone, if proved, gives the unconditional bound d(n) ≤ A129528(n) for all n.
+Theorem A gives d(n) ≤ A129528(n) in every degree by Theorem 6.
+Equality in every degree is equivalent to Conjecture B.
 
 ---------------------------------------------------------------------------
 
@@ -260,9 +258,9 @@ discriminant Π_{i<j}(x_i - x_j)² lies in ker ∇_ℓ. This follows from
 Σ_j Res_{x_j} V(t)^{-2} = 0 for V(t) = Π(t - x_i), and is Heine's integral
 form of Proposition 9.
 
-**Observations (computed, not proved).**
+**Further observations.**
 * Constants of D_0 of length ℓ involve only c_1, ..., c_{2ℓ-1}
-  (checked for n ≤ 20).
+  by the coinvariant-ring argument in [Section 3](PROOF.md#3-counting-the-invariant-polynomials).
 * ker D_0 is stable under the translation operator T(c_k) = (k-1) c_{k-1},
   which commutes with D_0. The constants are not all T-invariant.
 * D_0 does **not** have maximal rank between length layers. For example
@@ -287,27 +285,22 @@ C = Σ λ_i E_i with E_i = x_i t/(1 - x_i t). By the partial-fraction identity
 E_a E_b = (b E_a - a E_b)/(a - b), the polarization of D_0 f (in ℓ + 1
 variables) is
 
-    2 ℓ! Σ_{i<j} (x_j φ(x_i, x̂_{ij}) - x_i φ(x_j, x̂_{ij})) / (x_i - x_j),
+    2 Σ_{i<j} (x_j φ(x_i, x̂_{ij}) - x_i φ(x_j, x̂_{ij})) / (x_i - x_j),
 
-and with φ = e_ℓ g this equals 2 ℓ! e_{ℓ+1} ∇g. Polarization is injective on
+and with φ = e_ℓ g this equals 2 e_{ℓ+1} ∇g. Polarization is injective on
 each length layer, so ker D_0 on A_{·,ℓ} corresponds to ker ∇_ℓ.
 
 ---------------------------------------------------------------------------
 
 ## 7. What remains open
 
-1. Conjecture A: a proof that ker ∇_ℓ (equivalently ker D_0 in length ℓ) has
-   Hilbert series Cat_ℓ(q). This would give d(n) ≤ A129528(n) for all n.
-2. Conjecture B: lifting D_0-constants to constants of C ↦ C² + C³.
-   Equivalently, the rank of D_0 + βD_1 does not drop at β = 0.
-3. If both hold, then asymptotically
-   d(n) = A129528(n) ~ π e^{π√(2n/3)} / (3 · 2^{7/2} n^{3/2})
-   (Kotesovec, OEIS), which is about c/√n times p(n).
+It remains to lift the quadratic constants to constants of the cubic
+perturbation in the range ℓ² ≥ n ≥ 3ℓ+4. The [truncated rank
+test](PROOF.md#5-an-exact-smaller-test-for-equality) is equivalent to
+the full equality, degree by degree.
 
 Sources:
-* OEIS A129528 (Deutsch; Hanna g.f.; Kotesovec asymptotics) and A129174:
-  https://oeis.org/A129528
-* The MathOverflow page itself could not be fetched from this environment.
-  The problem statement used is the one supplied with the task, and the
-  content of the Clifford-Stanley "non-conjecture" was not independently
-  checked.
+* [MathOverflow 325899](https://mathoverflow.net/questions/325899), which
+  asks for an explicit construction proving a lower bound.
+* [OEIS A129528](https://oeis.org/A129528) and A129174, including the
+  Hanna generating function and Kotesovec asymptotic.

@@ -113,8 +113,8 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
 ### 16. Clifford-Stanley $R - D$ transition-matrix nullity vs OEIS A129528 ⬜
 
 - **Source** [MathOverflow #325899](https://mathoverflow.net/questions/325899) / P. Clifford and R. Stanley (2004) / [OEIS A129528](https://oeis.org/A129528).
-- **Verified scope** Exact equality $d(n) = \dim \ker(R - D) = \mathrm{A129528}(n)$ over $\mathbb{Q}$ for all $n \le 30$ (directly from $R - D$ for $n \le 25$, and via the proved equivalent sparse derivation $D(C) = C^2 + C^3$ for $n \le 30$). Proved upper bound $d(n) \le \mathrm{A129528}(n)$ for all $n \le 38$ via degeneration to $D_0(C) = C^2$ and mod-$p$ rank bounds. Exact bigraded layer agreement $\dim \ker(D_0|_{A_{n,\ell}}) = [q^{n-\ell}]\,\mathrm{Cat}_\ell(q)$ for $n \le 26$, explicit Hankel determinant constants, and an equivalent divided-difference model. Full all-$n$ equality remains open (reduced to Conjectures A and B in [`NOTES.md`](16-mo325899-clifford-stanley/NOTES.md)).
-- **Package:** [`16-mo325899-clifford-stanley/`](16-mo325899-clifford-stanley/) (`NOTES.md`, `verify_mo325899.py`).
+- **Verified scope** [Proof](16-mo325899-clifford-stanley/PROOF.md) of $d(n)\le a_n=\mathrm{A129528}(n)$ for every $n$, the full $q$-Catalan formula for the quadratic kernel, automatic lifts for $n<3l+4$, and $\liminf d(n)/a_n\ge 2/e$. Exact equality over $\mathbb Q$ holds through $n=36$. Lifting in all degrees remains open.
+- **Package:** [`16-mo325899-clifford-stanley/`](16-mo325899-clifford-stanley/) (`PROOF.md`, `NOTES.md`, `verify_lifting.py`, `verify_mo325899.py`).
 
 ---
 

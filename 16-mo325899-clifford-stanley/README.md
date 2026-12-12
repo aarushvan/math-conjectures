@@ -1,65 +1,59 @@
-# 16: MO 325899, kernel of the power-sum to monomial transition matrix vs OEIS A129528
+# 16. How large is the Clifford-Stanley kernel?
 
-**Question (MO 325899).** R is defined by p_λ = Σ_μ R_{λμ} m_μ in degree n,
-D is its diagonal, and d(n) = dim ker(R - D). Does d(n) equal A129528(n),
-the number of Dyck paths with peak-abscissa sum n, for all n?
+[The original question](https://mathoverflow.net/questions/325899) asks for
+a construction of $a_n$ independent null vectors of $R-D$, where $a_n$
+counts Dyck paths of peak sum $n$ ([OEIS A129528](https://oeis.org/A129528)).
+Here $R$ changes the power-sum basis to the monomial basis in degree $n$
+and $D$ is its diagonal.
 
-## Verdict
+**Partial answer.** We prove $d(n)=\dim\ker(R-D)\le a_n$ for **every** $n$.
+We also prove $\liminf d(n)/a_n\ge 2/e$ and verify equality by exact
+rational arithmetic through $n=36$. Equality in all degrees remains open.
 
-* **No divergence found.** d(n) = A129528(n) holds exactly (ranks over Q)
-  for every n ≤ 30. That is 16 terms past the 14 in the question.
-  - For n ≤ 25 this is computed directly from R - D, using both the matrix
-    and its transpose, so it covers both the right and the left kernel.
-  - For n ≤ 30 it is computed via a proved equivalent sparse derivation.
-* **Proved upper bound in a larger range.** d(n) ≤ A129528(n) for every
-  n ≤ 38.
-* **Not proved for all n.** The full identity is reduced to two precise
-  conjectures about the quadratic derivation D_0(c_k) = Σ_{i+j=k} c_i c_j
-  (see `NOTES.md`, Section 4).
-* **The coincidence has a structural explanation in the data.** A129528(n)
-  equals Σ_ℓ [q^{n-ℓ}] Cat_ℓ(q), where Cat_ℓ(q) = [2ℓ,ℓ]_q/[ℓ+1]_q is
-  MacMahon's q-Catalan. Exactly, for all n ≤ 26, the constants of D_0 of
-  length ℓ number [q^{n-ℓ}] Cat_ℓ(q). So the match holds layer by layer
-  (Dyck semilength corresponds to polynomial degree), not just in total.
+## What explains the Dyck paths?
 
-## Proved results (details in `NOTES.md`)
+The [proof](PROOF.md) computes the kernel of the first nonzero part of
+the operator, the quadratic derivation $E(C)=C^2$. Homogenizing a series
+as the ratio of two series turns its constants into invariant polynomials.
+Polarization then gives the symmetric-group coinvariant ring. The resulting
+Hilbert series in each length $l$ is $q^l\mathrm{Cat}_l(q)$, exactly the
+peak-sum polynomial for Dyck paths of semilength $l$.
 
-1. **Kernels as fixed spaces.** The right kernel is isomorphic to the fixed
-   space of the algebra automorphism σ: p_k/k ↦ h_k. The left kernel is
-   isomorphic to the fixed space of the linear map τ: p_λ ↦ m̃_λ (augmented
-   monomials).
-2. **Lower bounds.** d(n) ≥ max(1, ⌊n/2⌋), from explicit two-part left-kernel
-   vectors, and d(n) ≥ d(n-1).
-3. **Reduction to a derivation.** σ = exp(δ) for a derivation δ with
-   δ(B) = v(B), where v is the iterative logarithm of e^x - 1. In suitable
-   coordinates, a multiple of δ is D(C) = C² + C³. So d(n) = dim ker D on
-   weight n, which is a very sparse integer matrix.
-4. **Degeneration.** d(n) ≤ Σ_ℓ dim ker(D_0 on length ℓ), where D_0(C) = C².
-5. **Explicit constants.** The Hankel determinants det(c_{i+j+1}) are
-   D_0-constants of weight r² (top coefficient of Cat_r). D_0 also has an
-   equivalent divided-difference model on symmetric polynomials.
+The length filtration gives the upper bound. For $n<3l+4$ every basis
+vector of the quadratic kernel can be corrected to an actual right null
+vector. At $n=16$ this procedure gives 38 independent vectors. The exact
+nullity is 39, so the automatic construction alone leaves one dimension
+unexplained. The verifier solves that extra equation directly and checks all
+39 vectors in degree 16. The remaining lifting question is confined to $3l+4\le n\le l^2$.
 
-## Files
+## Exact checks
 
-* `NOTES.md`: theorems with proofs, exact data table, conjectures, and open
-  gaps.
-* `verify_mo325899.py`: standalone Python 3 verifier with no dependencies and
-  exact integer arithmetic.
+The original [notes](NOTES.md) derive the cubic normal form and report
+direct ranks through 25 and full normal-form ranks through 30. The new
+[truncated rank test](PROOF.md#5-an-exact-smaller-test-for-equality)
+gives the following further results. The rank column refers to the
+truncated operator.
 
-```
-python3 verify_mo325899.py                 # default (about 7 min): direct R - D for n <= 25,
-                                           # derivation n <= 28, q-Catalan layers n <= 26
-python3 verify_mo325899.py --quick         # n <= 16, about 1 s
-python3 verify_mo325899.py --deriv-upto 30 # exact d(n) through n = 30 (about 15 min extra)
-python3 verify_mo325899.py --modp-upto 38  # proved upper bound d(n) <= A129528(n), n <= 38
+| $n$ | Source dimension | Target dimension | Rank | $d(n)=a_n$ |
+|---:|---:|---:|---:|---:|
+| 31 | 3494 | 3442 | 3242 | 812 |
+| 32 | 4182 | 4168 | 3903 | 974 |
+| 33 | 4970 | 5022 | 4668 | 1165 |
+| 34 | 6958 | 6932 | 6470 | 1393 |
+| 35 | 8258 | 8317 | 7716 | 1658 |
+| 36 | 9778 | 9952 | 9183 | 1975 |
+
+Run from this directory with Python 3.10 or later, standard library only.
+
+```sh
+python3 verify_mo325899.py --quick
+python3 verify_lifting.py
+python3 verify_lifting.py --vectors 16
+python3 verify_lifting.py --through 36
 ```
 
-Exit code 0 means every check passed.
-
-## Values
-
-```
-n       :  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20  21  22  23  24  25  26  27  28  29  30
-d(n)    :  1  1  1  2  2  3  4  5  7  9 11 15 19 24 30 39 48 60 75 93 115 142 173 213 260 316 383 465 560 676
-A129528 :  1  1  1  2  2  3  4  5  7  9 11 15 19 24 30 39 48 60 75 93 115 142 173 213 260 316 383 465 560 676
-```
+The default lifting check constructs independent right null vectors and
+checks them against the literal matrix through 16. The longer command
+checks the truncated ranks and the Dyson rank identity, and can take
+several minutes. The mathematical arguments are written proofs without
+Lean formalization.

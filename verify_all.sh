@@ -91,6 +91,7 @@ python3 13-oeis-a403080-diagonal-grid/verify_a403080.py
 python3 14-zhang-123-132-stack-sorting/verify_zhang_123_132.py
 python3 15-oeis-a402716-graph-polynomial/verify_a402716.py
 python3 16-mo325899-clifford-stanley/verify_mo325899.py --quick
+python3 16-mo325899-clifford-stanley/verify_lifting.py
 
 echo "=== 5. Compiling and running C / C++ verifiers ==="
 BUILD_DIR="$(mktemp -d)"
