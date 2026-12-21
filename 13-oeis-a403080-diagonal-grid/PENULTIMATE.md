@@ -1,5 +1,7 @@
 # Two fewer diagonal edges in OEIS A403080
 
+**Author** [Nicolas Mendez](https://github.com/NicolasDeveloper86), with assistance from OpenAI Codex.
+
 For the $2n\times 2n$ grid in Dawid Ryłko's [OEIS A403080](https://oeis.org/A403080), allow horizontal and vertical edges, called **grid edges**, and diagonal edges from $(i,j)$ to $(i+1,j+1)$. Write $T(n,k)$ for the number of perfect matchings with $2k$ diagonal edges.
 
 The [maximum-diagonal count](PROOF.md) of Aarush Vankadari and Neon gives
