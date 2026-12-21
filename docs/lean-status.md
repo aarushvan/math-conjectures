@@ -23,6 +23,7 @@ All formalizations target `leanprover/lean4:v4.36.0` (pinned in [`lean-toolchain
 | **11** | [`ExtremeRankFactor.lean`](../11-mo475478-stanley-bivariate/ExtremeRankFactor.lean) | 🟡 | `trace_recurrence`, `trace_power`, `bessel_trace_det`, `bessel_trace_nonneg`, `width_three_trace_identities`, `width_three_factor` | Arbitrary-order $2\times2$ matrix trace identities and nonnegativity at nonnegative integer parameters, plus the width-three Bessel norm after clearing its Laurent denominator |
 | **11** | [`WidthThreeSupport.lean`](../11-mo475478-stanley-bivariate/WidthThreeSupport.lean) | 🟡 | `coeff_pos_iff`, `besselProduct_nonnegative`, `besselProduct_pos_iff_unit_weights` | Finite coefficientwise nonnegativity and weight-independent support for the denominator-cleared width-three norm |
 | **12** | [`PhanFiniteBlocks.lean`](../12-mo507835-phan-lattice/PhanFiniteBlocks.lean) | 🟡 | `square_residue`, `residue_square_hit`, `finite_block_decomposition`, `residue_block_totals`, `fiber_counts`, `density_exceeds_threshold`, `degree_wedge_bound` | Eight-residue square check, arbitrary finite interval decomposition, exact fiber counts and threshold comparison, and the local degree-five wedge inequality |
+| **13** | [`DiagonalGrid.lean`](../13-oeis-a403080-diagonal-grid/DiagonalGrid.lean) | ✅ | `A403080.maximum`, `A403080.uniform`, `A403080.penultimate` | Full counts of perfect matchings at the two highest levels and for prescribed marks on one odd line. Includes parity, bounds, attainment and the bijections with ordered edge lists. |
 
 The accompanying proofs give the analytic Bessel-product argument and the transfer from one-dimensional fibers to Phan's finite boxes.
 
@@ -63,6 +64,17 @@ StanleyWidthThree.besselProduct_pos_iff_unit_weights (weights : List Int)
     (hw : ∀ rho ∈ weights, 0 < rho) (a : Exponent 7) :
   0 < coeff a (besselProduct weights) ↔
     0 < coeff a (besselProduct (List.replicate weights.length 1))
+
+namespace A403080
+maximum (n : Nat) : Entry n (n*(n-1)) (M n)
+uniform (n i h : Nat) (xs : List Nat) (hi : i < 2*n)
+    (hl : xs.length = 2*h+1) (ha : Admissible (width n (2*i+1)) xs) :
+    Counts (fun b : Board n => b.PrescribedMarks i xs) (4^h * M n / rankAt n i)
+penultimate (n : Nat) (hn : 2 ≤ n) :
+    Entry n (n*(n-1)-1) (2*n*(n-1)*(2*n+5) * M n / 9)
+end A403080
 ```
+
+In Track 13, `Entry n k c` counts matchings with exactly $2k$ diagonal edges. The cross-multiplied identities `uniform_exact` and `penultimate_exact` establish that both divisions are exact. All ten Track 13 reports use only `propext`, `Classical.choice` and `Quot.sound`.
 
 `#print axioms` reports no dependencies for the two Track 03 declarations. In Track 10, the literal-rule and permutation declarations use only `propext`, the last-letter invariant also uses `Quot.sound`, and the largest-first theorem uses all three standard axioms. The listed Track 05 and Track 11 additions use `propext`, `Classical.choice`, and `Quot.sound`.

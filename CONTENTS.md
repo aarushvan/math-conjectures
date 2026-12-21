@@ -70,11 +70,12 @@ Numbers `01.` through `12.` index repository folders sequentially. Sections sepa
   reduces across all $2n$ cyclic shifts to `12` symbolic cut templates and `568` linear flow systems over $(t = n - 12, x_j, y_j) \ge 0$, every single one certified infeasible for all $t \ge 0$ by an exact integer Farkas dual in $\{-1, 0, 1\}^{11}$. Both the cyclic shift reduction and all `568` Farkas certificates are kernel-checked end-to-end in Lean 4 (`grytczuk_conjecture_1_true`).
 - **Package:** [`09-shuffle-antisquares/`](09-shuffle-antisquares/) (`PROOF.md`, `ShuffleAntiSquares.lean`, `verify_antisquares.py`).
 
-### 13. Maximum-diagonal matchings on the $2n \times 2n$ diagonal grid ⬜
+### 13. Maximum-diagonal matchings on the $2n \times 2n$ diagonal grid ✅
 - **Source:** Dawid Ryłko, [OEIS A403080](https://oeis.org/A403080) (December 2026).
 - **Verdict:** True for all $n \ge 1$.
 - **Result:** Diagonal-parity counting forces every maximum-diagonal matching ($2n(n-1)$ diagonal edges, $2n$ grid edges) to use exactly one grid edge per odd diagonal and factorize into $n$ independent odd-diagonal pairs meeting on active even diagonals $e = -(2n-2) + 4r$. Each active even diagonal of length $2k$ contributes $2 \binom{k+1}{2} = k(k+1)$ via the Unique Allowed Neighbor Lemma, multiplying to $(n!)^2$ for even $n$ and $(n-1)!(n+1)!$ for odd $n$.
-- **Package:** [`13-oeis-a403080-diagonal-grid/`](13-oeis-a403080-diagonal-grid/) (`PROOF.md`, `verify_a403080.py`).
+- [Two fewer diagonal edges](13-oeis-a403080-diagonal-grid/PENULTIMATE.md). For $n\ge 2$, the penultimate entry is $2n(n-1)(2n+5)/9$ times the last entry. The proof also counts matchings for each admissible set of marks on a single exceptional line.
+- [`DiagonalGrid.lean`](13-oeis-a403080-diagonal-grid/DiagonalGrid.lean) proves both counts and the uniform formula for prescribed marks. The [track directory](13-oeis-a403080-diagonal-grid/) includes both proofs and the independent Python checks.
 
 ### 14. Minimally-sorted and $t$-stack-sortable permutations under $s_{123, 132}$ ⬜
 - **Source:** Owen Zhang, *The Order of the (123, 132)-Avoiding Stack Sort* ([arXiv:2405.01854](https://arxiv.org/abs/2405.01854)), Conjectures 4.3, 4.4, and 4.5.
